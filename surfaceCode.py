@@ -1,5 +1,3 @@
-from turtle import distance
-
 import numpy as np
 from qiskit import QuantumCircuit, ClassicalRegister, QuantumRegister
 from qiskit_aer import Aer, AerSimulator
@@ -80,6 +78,8 @@ def getXGridZGrid(rows: int, cols: int):
                 # Right edges
                 if i % 2 != 0 and j % 2 == 0 and i+2 == rows:
                     zBottomEdge.append([idx + cols, idx + cols + 1])
+
+    #Format the output
     ret = {}
     ret['xGrid'] = xPatch
     ret['zGrid'] = zPatch
@@ -89,11 +89,63 @@ def getXGridZGrid(rows: int, cols: int):
     ret['xRight'] = xRightEdge
     return ret
 
-def readSCStabilizerInfo(fileName: str):
-    #Read from a file for stabilizer information used for surface code initialization
+def unrotatedGrid(distance):
+    #The qubits will be organized on a (2 * distance -1) x (2 * distance - 1) grid
+    #On even rows, the qubits are on even columns, and the exact opposite on odd rows
+    #So each qubit index will be (even, even) or (odd, odd) on the grid
+
+    #Stabilizer locations, these are defined by 4 neighboring qubits
     xPatch = []
     zPatch = []
-    raise NotImplementedError
+
+    #Stabilizer locations, defined by 3 neighboring qubits
+    #(i.e. these are on the edge of the grid)
+    xLeft = []      #Neighboring the left edge of the grid
+    xRight = []     #Neighboring the right edge of the grid
+    zTop = []       #Neighboring the top edge of the grid
+    zBottom = []    #Neighboring the bottom edge of the grid
+
+    idx = -1
+    sideLen = 2 * distance - 1
+    for i in range(sideLen):
+        for j in range(sideLen):
+            if i % 2 == 0 and j % 2 != 0:
+                #This is a z stabilizer
+                if i == 0:
+                    #Borders top edge, defined by 3 points
+                    zTop.append([idx, idx + 1, idx + distance])
+                elif i == sideLen-1:
+                    #Borders bottom edge, defined by 3 points
+                    zBottom.append([idx - distance +1 , idx, idx+1])
+                else:
+                    zPatch.append([idx - distance + 1, idx, idx + 1, idx + distance])
+                    #Internal, defined by 4 points
+
+            elif i % 2 != 0 and j % 2 == 0:
+                #This is an x stabilizer
+                if j == 0:
+                    #Borders left edge, defined by 3 points
+                    xLeft.append([idx - distance + 1, idx + 1, idx + distance])
+                elif j == sideLen-1:
+                    #Borders right edge, defined by 3 points
+                    xRight.append([idx - distance + 1, idx, idx + distance])
+                else:
+                    #Internal, defined by 4 points
+                    xPatch.append([idx - distance + 1, idx, idx + 1, idx + distance])
+            else:
+                #We just passed by a qubit, increment the current qubit number
+                idx += 1
+
+    #Format the result
+    ret = {}
+    ret['xGrid'] = xPatch
+    ret['zGrid'] = zPatch
+    ret['zTop'] = zTop
+    ret['zBottom'] = zBottom
+    ret['xLeft'] = xLeft
+    ret['xRight'] = xRight
+    return ret
+
 
 #Using the grid above, we construct the surface code
 #Constructing rotated surface code
@@ -147,18 +199,19 @@ def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
         zStable.append((idx, planarGrid['zBottom'][i]))
         idx += 1
 
+    #We can inject error
+
     for i in range(numRounds):
         circuit.reset(zAncilla)
         circuit.reset(xAncilla)
-
-        #Put xAncilla into superposition
-        circuit.h(xAncilla)
 
         #Entangle z stabilizers
         for idx, stabilizer in zStable:
             for j in stabilizer:
                 circuit.cx(gridRegister[j], zAncilla[idx])
 
+        # Put xAncilla into superposition
+        circuit.h(xAncilla)
         #Entangle x stabilizers
         for idx, stabilizer in xStable:
             for j in stabilizer:
@@ -180,15 +233,15 @@ def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
 
 def makeUnrotatedSC(distance, numRounds,initState:str="0"):
     #Establish the qubits we need
-    numQubits = (distance * distance) - (2 * distance) + 1
+    numQubits = distance**2 + (distance-1)**2
     gridRegister = QuantumRegister(numQubits)
     ancillaSize = distance * (distance -1)
     zAncilla = QuantumRegister(ancillaSize)
     xAncilla = QuantumRegister(ancillaSize)
 
     #Classical registers
-    xSyndrome = [ClassicalRegister(ancillaSize, f"round_{r}") for r in range(numRounds)]
-    zSyndrome = [ClassicalRegister(ancillaSize, f"round_{r}") for r in range(numRounds)]
+    xSyndrome = [ClassicalRegister(ancillaSize, f"xsym_round_{r}") for r in range(numRounds)]
+    zSyndrome = [ClassicalRegister(ancillaSize, f"zsym_round_{r}") for r in range(numRounds)]
     result_bits = ClassicalRegister(numQubits, "result")
 
     #Construct the circuit
@@ -197,20 +250,64 @@ def makeUnrotatedSC(distance, numRounds,initState:str="0"):
     #If initState != "0", create the init states
     #WIP: This is only for distance = 3 for now, need to extend to other distance
     if initState == "1":
-        # Logical X_L = X_0 * X_1 * X_2 (top row across smooth boundaries)
-        circuit.x([0, 1, 2])
+        #Get the qubits situated on the top row
+        topQubits = []
+        for i in range(numQubits):
+            topQubits.append(i)
+        circuit.x(topQubits)
     elif initState == "+":
         circuit.h(gridRegister)
     elif initState == "-":
-        circuit.x([0, 1, 2])
+        topQubits = []
+        for i in range(numQubits):
+            topQubits.append(i)
+        circuit.x(topQubits)
         circuit.h(gridRegister)
     circuit.barrier()
 
     #Get stabilizer information
-    #WIP: Find a way to calculate the stabilizers more reliably
-    
+    uGrid = unrotatedGrid(distance)
+    zStable = []
+    for i in uGrid['zTop']:
+        zStable.append(i)
+    for i in uGrid['zGrid']:
+        zStable.append(i)
+    for i in uGrid['zBottom']:
+        zStable.append(i)
 
+    xStable = []
+    for i in uGrid['xLeft']:
+        xStable.append(i)
+    for i in uGrid['xGrid']:
+        xStable.append(i)
+    for i in uGrid['xRight']:
+        xStable.append(i)
 
+    #Inject error
+
+    for i in range(numRounds):
+        circuit.reset(zAncilla)
+        circuit.reset(xAncilla)
+        circuit.h(xAncilla)
+        for idx, stabilizer in enumerate(zStable):
+            for q in stabilizer:
+                circuit.cx(gridRegister[q], zAncilla[idx])
+
+        for idx, stabilizer in enumerate(xStable):
+            for q in stabilizer:
+                circuit.cx(xAncilla[idx], gridRegister[q])
+        circuit.h(xAncilla)
+
+        #Measure the syndrom
+        circuit.measure(zAncilla, zSyndrome[i])
+        circuit.measure(xAncilla, xSyndrome[i])
+        circuit.barrier()
+
+    # Return to computational position after being in superposition
+    if initState == "+":
+        circuit.h(gridRegister)
+    circuit.measure(gridRegister, result_bits)
+    return circuit
     #raise NotImplementedError
 
 if __name__ == '__main__':
@@ -218,5 +315,13 @@ if __name__ == '__main__':
     sim = AerSimulator()
     counts = sim.run(circuit, shots=200).result().get_counts()
     print("Outcome: ")
+    for outcome, count in list(counts.items())[:5]:
+        print(f"Outcome: {outcome}, count: {count}")
+
+    grid = unrotatedGrid(5)
+
+    circuit2 = makeUnrotatedSC(3, 2, initState="0")
+    sim = AerSimulator()
+    counts = sim.run(circuit2, shots=200).result().get_counts()
     for outcome, count in list(counts.items())[:5]:
         print(f"Outcome: {outcome}, count: {count}")

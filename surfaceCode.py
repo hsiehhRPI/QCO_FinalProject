@@ -19,31 +19,7 @@ Toric code:
  https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/toric-code
 
 '''
-
-#This function is from assignment 13 for mapping physical qubits
-def nightHawkGrid(rows: int, cols: int) -> list[list[tuple[int, int]]]:
-    # Get the layers
-    l0 = []
-    l1 = []
-    l2 = []
-    l3 = []
-    # Find the grid edges, ensure there's no duplicates
-    # This is so complicated
-    numQubits = rows * cols
-    for i in range(rows):
-        for j in range(cols):
-            curQubit = i * cols + j
-            if j % 2 == 0 and curQubit + 1 < (i + 1) * cols:
-                l0.append((curQubit, curQubit + 1))
-            elif curQubit + 1 < (i + 1) * cols:
-                l1.append((curQubit, curQubit + 1))
-
-            if i % 2 == 0 and curQubit + cols < numQubits:
-                l2.append((curQubit, curQubit + cols))
-            elif curQubit + cols < numQubits:
-                l3.append((curQubit, curQubit + cols))
-    return [l0, l1, l2, l3]
-
+#Get the location of x and z stabilizers for a rotated surface code
 def getXGridZGrid(rows: int, cols: int):
     #Collects the different grids for
     xPatch = []
@@ -89,6 +65,7 @@ def getXGridZGrid(rows: int, cols: int):
     ret['xRight'] = xRightEdge
     return ret
 
+#Get the location of x and z stabilizers for an unrotated surface code
 def unrotatedGrid(distance):
     #The qubits will be organized on a (2 * distance -1) x (2 * distance - 1) grid
     #On even rows, the qubits are on even columns, and the exact opposite on odd rows
@@ -146,9 +123,7 @@ def unrotatedGrid(distance):
     ret['xRight'] = xRight
     return ret
 
-
-#Using the grid above, we construct the surface code
-#Constructing rotated surface code
+#Create a rotated surface code circuit with specified initial state, distance, and syndrome measurement rounds
 def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
     #The distance must be an integer >= 3
     if distance % 2 == 0 or distance < 3:
@@ -169,8 +144,20 @@ def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
 
     #Create the circuit, defaults to init state is 0
     circuit = QuantumCircuit(gridRegister, zAncilla, xAncilla, *syndrome_bits, result_bits)
-    #Excite the qubit to + state if input init state is +
-    if initState == "+":
+
+    if initState == "1":
+        # Get the qubits situated on the top row
+        topQubits = []
+        for i in range(distance):
+            topQubits.append(i*distance)
+        circuit.x(topQubits)
+    elif initState == "+":
+        circuit.h(gridRegister)
+    elif initState == "-":
+        topQubits = []
+        for i in range(distance):
+            topQubits.append(i)
+        circuit.x(topQubits)
         circuit.h(gridRegister)
     circuit.barrier()
 
@@ -225,12 +212,13 @@ def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
         circuit.barrier()
 
     #Return to computational position after being in superposition
-    if initState == "+":
+    if initState == "+" or initState == "-":
         circuit.h(gridRegister)
     circuit.measure(gridRegister, result_bits)
     return circuit
     #raise NotImplementedError
 
+#Create an unrotated surface code circuit with specified initial state, distance, and syndrome measurement rounds
 def makeUnrotatedSC(distance, numRounds,initState:str="0"):
     #Establish the qubits we need
     numQubits = distance**2 + (distance-1)**2
@@ -247,8 +235,6 @@ def makeUnrotatedSC(distance, numRounds,initState:str="0"):
     #Construct the circuit
     circuit = QuantumCircuit(gridRegister, zAncilla, xAncilla, *zSyndrome, *xSyndrome, result_bits)
 
-    #If initState != "0", create the init states
-    #WIP: This is only for distance = 3 for now, need to extend to other distance
     if initState == "1":
         #Get the qubits situated on the top row
         topQubits = []
@@ -304,9 +290,10 @@ def makeUnrotatedSC(distance, numRounds,initState:str="0"):
         circuit.barrier()
 
     # Return to computational position after being in superposition
-    if initState == "+":
+    if initState == "+" or initState == "-":
         circuit.h(gridRegister)
     circuit.measure(gridRegister, result_bits)
+
     return circuit
     #raise NotImplementedError
 
@@ -325,3 +312,4 @@ if __name__ == '__main__':
     counts = sim.run(circuit2, shots=200).result().get_counts()
     for outcome, count in list(counts.items())[:5]:
         print(f"Outcome: {outcome}, count: {count}")
+

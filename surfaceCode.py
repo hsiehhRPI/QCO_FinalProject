@@ -19,7 +19,7 @@ Toric code:
  https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/toric-code
 
 '''
-#Get the location of x and z stabilizers for a rotated surface code
+
 def getXGridZGrid(rows: int, cols: int):
     #Collects the different grids for
     xPatch = []
@@ -65,7 +65,6 @@ def getXGridZGrid(rows: int, cols: int):
     ret['xRight'] = xRightEdge
     return ret
 
-#Get the location of x and z stabilizers for an unrotated surface code
 def unrotatedGrid(distance):
     #The qubits will be organized on a (2 * distance -1) x (2 * distance - 1) grid
     #On even rows, the qubits are on even columns, and the exact opposite on odd rows
@@ -123,7 +122,9 @@ def unrotatedGrid(distance):
     ret['xRight'] = xRight
     return ret
 
-#Create a rotated surface code circuit with specified initial state, distance, and syndrome measurement rounds
+
+#Using the grid above, we construct the surface code
+#Constructing rotated surface code
 def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
     #The distance must be an integer >= 3
     if distance % 2 == 0 or distance < 3:
@@ -139,11 +140,14 @@ def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
 
     #Classical registers for storing the result
     #We need 1 qubit for measurement per stabilizer
-    syndrome_bits = [ClassicalRegister(xAncSize+zAncSize, f"round_{r}") for r in range(numRounds)]
+    #syndrome_bits = [ClassicalRegister(xAncSize+zAncSize, f"round_{r}") for r in range(numRounds)]
+    zSyn = [ClassicalRegister(4, name=f"syn_z_r{r}") for r in range(numRounds)]
+    xSyn = [ClassicalRegister(4, name=f"syn_x_r{r}") for r in range(numRounds)]
+
     result_bits = ClassicalRegister(distance*distance, "result")
 
     #Create the circuit, defaults to init state is 0
-    circuit = QuantumCircuit(gridRegister, zAncilla, xAncilla, *syndrome_bits, result_bits)
+    circuit = QuantumCircuit(gridRegister, zAncilla, xAncilla, *zSyn, *xSyn, result_bits)
 
     if initState == "1":
         # Get the qubits situated on the top row
@@ -188,28 +192,33 @@ def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
 
     #We can inject error
 
+    #We are going to barrier so that the gates does not get changed when transpiled
     for i in range(numRounds):
         circuit.reset(zAncilla)
         circuit.reset(xAncilla)
+        circuit.barrier()
+
+        # Put xAncilla into superposition
+        circuit.h(xAncilla)
+        circuit.barrier()
 
         #Entangle z stabilizers
         for idx, stabilizer in zStable:
             for j in stabilizer:
                 circuit.cx(gridRegister[j], zAncilla[idx])
+            circuit.barrier()
 
-        # Put xAncilla into superposition
-        circuit.h(xAncilla)
         #Entangle x stabilizers
         for idx, stabilizer in xStable:
             for j in stabilizer:
                 circuit.cx(xAncilla[idx], gridRegister[j])
+            circuit.barrier()
         #Convert back to computational basis because H^2 = I
         circuit.h(xAncilla)
-
-        for k in range(xAncSize):
-            circuit.measure(zAncilla[k], syndrome_bits[i][k])
-            circuit.measure(xAncilla[k], syndrome_bits[i][k+xAncSize])
         circuit.barrier()
+
+        circuit.measure(zAncilla, zSyn[i])
+        circuit.measure(xAncilla, xSyn[i])
 
     #Return to computational position after being in superposition
     if initState == "+" or initState == "-":
@@ -218,7 +227,6 @@ def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
     return circuit
     #raise NotImplementedError
 
-#Create an unrotated surface code circuit with specified initial state, distance, and syndrome measurement rounds
 def makeUnrotatedSC(distance, numRounds,initState:str="0"):
     #Establish the qubits we need
     numQubits = distance**2 + (distance-1)**2
@@ -274,25 +282,37 @@ def makeUnrotatedSC(distance, numRounds,initState:str="0"):
     for i in range(numRounds):
         circuit.reset(zAncilla)
         circuit.reset(xAncilla)
+        circuit.barrier()
+
+        #Put x anscilla qubits in super position
         circuit.h(xAncilla)
+        circuit.barrier()
+
+        #Insert the gates
         for idx, stabilizer in enumerate(zStable):
             for q in stabilizer:
                 circuit.cx(gridRegister[q], zAncilla[idx])
+            circuit.barrier()
 
         for idx, stabilizer in enumerate(xStable):
             for q in stabilizer:
                 circuit.cx(xAncilla[idx], gridRegister[q])
-        circuit.h(xAncilla)
+            circuit.barrier()
 
-        #Measure the syndrom
+        #Return to original position
+        circuit.h(xAncilla)
+        circuit.barrier()
+
+        #Measure the syndrome
         circuit.measure(zAncilla, zSyndrome[i])
         circuit.measure(xAncilla, xSyndrome[i])
-        circuit.barrier()
 
     # Return to computational position after being in superposition
     if initState == "+" or initState == "-":
         circuit.h(gridRegister)
     circuit.measure(gridRegister, result_bits)
+
+
 
     return circuit
     #raise NotImplementedError

@@ -132,11 +132,11 @@ def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
     planarGrid = getXGridZGrid(rows=distance, cols=distance)
 
     #Establish qubits
-    gridRegister = QuantumRegister(distance * distance)
+    gridRegister = QuantumRegister(distance * distance, name="dataQubit")
     xAncSize = len(planarGrid['xGrid']) + len(planarGrid['xLeft']) + len(planarGrid['xRight'])
     zAncSize = len(planarGrid['zGrid']) + len(planarGrid['zTop']) + len(planarGrid['zBottom'])
-    xAncilla = QuantumRegister(xAncSize)
-    zAncilla = QuantumRegister(zAncSize)
+    xAncilla = QuantumRegister(xAncSize, name="xAncilla")
+    zAncilla = QuantumRegister(zAncSize, name="zAncilla")
 
     #Classical registers for storing the result
     #We need 1 qubit for measurement per stabilizer
@@ -230,10 +230,10 @@ def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
 def makeUnrotatedSC(distance, numRounds,initState:str="0"):
     #Establish the qubits we need
     numQubits = distance**2 + (distance-1)**2
-    gridRegister = QuantumRegister(numQubits)
+    gridRegister = QuantumRegister(numQubits, name="dataQubits")
     ancillaSize = distance * (distance -1)
-    zAncilla = QuantumRegister(ancillaSize)
-    xAncilla = QuantumRegister(ancillaSize)
+    zAncilla = QuantumRegister(ancillaSize, name="zAncilla")
+    xAncilla = QuantumRegister(ancillaSize, name="xAncilla")
 
     #Classical registers
     xSyndrome = [ClassicalRegister(ancillaSize, f"xsym_round_{r}") for r in range(numRounds)]

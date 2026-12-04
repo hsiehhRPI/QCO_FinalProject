@@ -1,8 +1,5 @@
-import numpy as np
 from qiskit import QuantumCircuit, ClassicalRegister, QuantumRegister
 from qiskit_aer import Aer, AerSimulator
-import matplotlib
-import pymatching
 
 '''
 Possible resources that could be helpful
@@ -81,6 +78,16 @@ def unrotatedGrid(distance):
     zTop = []       #Neighboring the top edge of the grid
     zBottom = []    #Neighboring the bottom edge of the grid
 
+    '''
+    This is how this grid is ordered
+    Distance = 3 example
+    0   1   2
+      3   4
+    5   6   7
+      8   9
+    10  11  12
+    '''
+
     idx = -1
     sideLen = 2 * distance - 1
     for i in range(sideLen):
@@ -113,6 +120,55 @@ def unrotatedGrid(distance):
                 idx += 1
 
     #Format the result
+    ret = {}
+    ret['xGrid'] = xPatch
+    ret['zGrid'] = zPatch
+    ret['zTop'] = zTop
+    ret['zBottom'] = zBottom
+    ret['xLeft'] = xLeft
+    ret['xRight'] = xRight
+    return ret
+
+def unrotatedGridV2(distance:int):
+    xPatch = []
+    zPatch = []
+    xLeft = []
+    xRight = []
+    zTop = []
+    zBottom = []
+
+    '''
+        For a distance = 3 example, this is how the qubits are numbered
+        0   1   2
+          9   10
+        3   4   5
+          11  12
+        6   7   8
+    '''
+    dSquared = distance**2
+
+    for i in range(distance):
+        for j in range(distance):
+            idx = i * distance + j
+            #Deal with the stabilizers on the edges first
+            if i == 0 and idx + 1 < distance:
+                zTop.append([idx, idx + 1,dSquared + j])
+            if j == 0 and idx + distance < dSquared:
+                xLeft.append([idx, idx + distance, dSquared+i*(distance-1)])
+            if i == distance - 1 and idx + 1 < dSquared:
+                zBottom.append([idx, idx + 1, dSquared + (distance-1)*(i-1) + j])
+            if j == distance - 1 and idx + distance < dSquared:
+                xRight.append([idx, idx + distance, (dSquared + (distance-1) * i + (j - 1))])
+            #The interior stabilizers(weight = 4)
+            #Check if the point is interior
+            if j != 0  and j != distance-1 and idx + distance < dSquared:
+                #X grid stabilizer
+                xPatch.append([idx, idx + distance, dSquared+i*(distance-1)+(j-1), dSquared+i*(distance-1)+j])
+            if i != 0 and i != distance-1 and idx + 1 < distance * (i+1):
+                #Z grid stabilizer
+                zPatch.append([idx, idx+1, dSquared+(i-1)*(distance-1)+j, dSquared+i*(distance-1)+j])
+
+    # Format the result
     ret = {}
     ret['xGrid'] = xPatch
     ret['zGrid'] = zPatch
@@ -190,8 +246,6 @@ def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
         zStable.append((idx, planarGrid['zBottom'][i]))
         idx += 1
 
-    #We can inject error
-
     #We are going to barrier so that the gates does not get changed when transpiled
     for i in range(numRounds):
         circuit.reset(zAncilla)
@@ -260,7 +314,9 @@ def makeUnrotatedSC(distance, numRounds,initState:str="0"):
     circuit.barrier()
 
     #Get stabilizer information
-    uGrid = unrotatedGrid(distance)
+    #uGrid = unrotatedGrid(distance)
+    uGrid = unrotatedGridV2(distance)
+
     zStable = []
     for i in uGrid['zTop']:
         zStable.append(i)
@@ -277,14 +333,12 @@ def makeUnrotatedSC(distance, numRounds,initState:str="0"):
     for i in uGrid['xRight']:
         xStable.append(i)
 
-    #Inject error
-
     for i in range(numRounds):
         circuit.reset(zAncilla)
         circuit.reset(xAncilla)
         circuit.barrier()
 
-        #Put x anscilla qubits in super position
+        #Put x ancilla qubits in super position
         circuit.h(xAncilla)
         circuit.barrier()
 
@@ -312,24 +366,32 @@ def makeUnrotatedSC(distance, numRounds,initState:str="0"):
         circuit.h(gridRegister)
     circuit.measure(gridRegister, result_bits)
 
-
-
     return circuit
     #raise NotImplementedError
 
 if __name__ == '__main__':
-    circuit = makeRotatedSC(3, 2, initState="0")
+    circuit = makeRotatedSC(3, 1, initState="0")
     sim = AerSimulator()
-    counts = sim.run(circuit, shots=200).result().get_counts()
+    counts = sim.run(circuit, shots=1).result().get_counts()
     print("Outcome: ")
     for outcome, count in list(counts.items())[:5]:
         print(f"Outcome: {outcome}, count: {count}")
 
     grid = unrotatedGrid(5)
 
-    circuit2 = makeUnrotatedSC(3, 2, initState="0")
+    circuit2 = makeUnrotatedSC(3, 1, initState="0")
     sim = AerSimulator()
-    counts = sim.run(circuit2, shots=200).result().get_counts()
+    counts = sim.run(circuit2, shots=1).result().get_counts()
     for outcome, count in list(counts.items())[:5]:
         print(f"Outcome: {outcome}, count: {count}")
 
+    print(unrotatedGridV2(3))
+    ''' 
+    grid = unrotatedGridV2(3)
+    print(grid)
+    grid2 = unrotatedGridV2(5)
+    print(grid2)
+
+    oldGrid = unrotatedGrid(3)
+    print(oldGrid)
+    '''

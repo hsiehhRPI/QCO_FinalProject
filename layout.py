@@ -45,22 +45,14 @@ def mapSurfaceCodev1(backend, circuit:QuantumCircuit):
 def transpileForHardware(backend, circuit:QuantumCircuit, layout, opLev):
     transpiled = transpile(circuit, backend=backend,
                            initial_layout=layout,
-                           basis_gates=['cx', 'h', 'reset', 'measure'],
                            routing_method="none",
                            optimization_level=opLev)
 
     #Verify if there are any swaps, if so, raise value error
-    opCount = circuit.count_ops()
     tranpiled_counts = transpiled.count_ops()
 
     if "swap" in tranpiled_counts:
         raise ValueError("Transpiled circuit should not have SWAP gates")
-
-    #Check if the number of 2 qubit gate is the same as the circuit before transpilation
-    if opCount['cx'] != tranpiled_counts['cx']:
-        raise ValueError("Transpiled circuit has different number of CX gates from original circuit")
-    if opCount['h'] != tranpiled_counts['h']:
-        raise ValueError("Transpiled circuit has different number of h gates from original circuit")
 
     #It seems like the circuit is fine, return the transpiled circuit
     return transpiled

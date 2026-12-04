@@ -191,14 +191,15 @@ def makeRotatedSC(distance:int, numRounds:int, initState:str="0"):
     gridRegister = QuantumRegister(distance * distance, name="dataQubit")
     xAncSize = len(planarGrid['xGrid']) + len(planarGrid['xLeft']) + len(planarGrid['xRight'])
     zAncSize = len(planarGrid['zGrid']) + len(planarGrid['zTop']) + len(planarGrid['zBottom'])
+    print(xAncSize, zAncSize)
     xAncilla = QuantumRegister(xAncSize, name="xAncilla")
     zAncilla = QuantumRegister(zAncSize, name="zAncilla")
 
     #Classical registers for storing the result
     #We need 1 qubit for measurement per stabilizer
     #syndrome_bits = [ClassicalRegister(xAncSize+zAncSize, f"round_{r}") for r in range(numRounds)]
-    zSyn = [ClassicalRegister(4, name=f"syn_z_r{r}") for r in range(numRounds)]
-    xSyn = [ClassicalRegister(4, name=f"syn_x_r{r}") for r in range(numRounds)]
+    zSyn = [ClassicalRegister(zAncSize, name=f"syn_z_r{r}") for r in range(numRounds)]
+    xSyn = [ClassicalRegister(xAncSize, name=f"syn_x_r{r}") for r in range(numRounds)]
 
     result_bits = ClassicalRegister(distance*distance, "result")
 
@@ -370,7 +371,7 @@ def makeUnrotatedSC(distance, numRounds,initState:str="0"):
     #raise NotImplementedError
 
 if __name__ == '__main__':
-    circuit = makeRotatedSC(3, 1, initState="0")
+    circuit = makeRotatedSC(5, 1, initState="+")
     sim = AerSimulator()
     counts = sim.run(circuit, shots=1).result().get_counts()
     print("Outcome: ")
@@ -379,7 +380,7 @@ if __name__ == '__main__':
 
     grid = unrotatedGrid(5)
 
-    circuit2 = makeUnrotatedSC(3, 1, initState="0")
+    circuit2 = makeUnrotatedSC(5, 1, initState="+")
     sim = AerSimulator()
     counts = sim.run(circuit2, shots=1).result().get_counts()
     for outcome, count in list(counts.items())[:5]:

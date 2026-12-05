@@ -1,3 +1,15 @@
+'''
+This file contains the functions that set up circuits in surfaceCode.py 
+for minimum weight perfect matching using pyMatching
+
+createParityCheck() creates matrices used in pyMatching for decoding the measured syndromes
+decodeError() decodes errors using pyMatching
+
+Expected behavior for the decode function(In noiseless environment):
+Surface code with initial state = |0>,  Z error rate should be 0, X error rate fluctuates
+Surface code with initial state = |+>,  X error rate should be 0, Z error rate fluctuates
+'''
+
 import pymatching
 import surfaceCode as sc
 import numpy as np
@@ -5,7 +17,7 @@ from qiskit_aer import AerSimulator
 
 def createParityCheck(distance:int, type:str):
     #Calls grid and format them into suitable parity check matrices
-    #This function will return one for z and one for x
+    #This function will return one for z and one for x as well as their logical operators
     if type == "rotated":
         grid = sc.getXGridZGrid(distance, distance)
         ancillaSize = (distance * distance - 1) // 2
@@ -33,15 +45,15 @@ def createParityCheck(distance:int, type:str):
             idx += 1
 
         #Find the logical operators. For logical operator x, it is along the top, while z is along left side
-        logical_z = np.zeros((1, rowSize), dtype=np.uint8)
-        for i in range(distance):
-            logical_z[0][i] = 1
         logical_x = np.zeros((1, rowSize), dtype=np.uint8)
         for i in range(distance):
-            logical_x[0][i * distance] = 1
+            logical_x[0][i] = 1
+        logical_z = np.zeros((1, rowSize), dtype=np.uint8)
+        for i in range(distance):
+            logical_z[0][i * distance] = 1
         return [zMatrix, xMatrix, logical_z, logical_x]
     elif type == "unrotated":
-        grid = sc.unrotatedGrid(distance)
+        grid = sc.unrotatedGridV2(distance)
         rowSize = distance*(distance - 1)
         colSize = distance**2 + (distance - 1)**2
 
@@ -49,16 +61,33 @@ def createParityCheck(distance:int, type:str):
         xMatrix = np.zeros((rowSize, colSize), dtype=np.uint8)
 
         idx = 0
-        # Initialize for the weight 4 stabilizers
 
+        # Initialize for the weight 4 stabilizers
+        for i in range(len(grid['zGrid'])):
+            for j in range(len(grid['zGrid'][i])):
+                zMatrix[idx, grid['zGrid'][i][j]] = 1
+                xMatrix[idx, grid['xGrid'][i][j]] = 1
+            idx += 1
+
+        for i in range(len(grid['zTop'])):
+            for j in range(len(grid['zTop'][i])):
+                zMatrix[idx, grid['zTop'][i][j]] = 1
+                xMatrix[idx, grid['xLeft'][i][j]] = 1
+            idx += 1
+
+        for i in range(len(grid['zBottom'])):
+            for j in range(len(grid['zBottom'][i])):
+                zMatrix[idx, grid['zBottom'][i][j]] = 1
+                xMatrix[idx, grid['xRight'][i][j]] = 1
+            idx += 1
 
         #The same as rotated, get logical operators
-        logical_z = np.zeros((1, colSize), dtype=np.uint8)
-        for i in range(distance):
-            logical_z[0][i] = 1
         logical_x = np.zeros((1, colSize), dtype=np.uint8)
         for i in range(distance):
-            logical_x[0][i * distance] = 1
+            logical_x[0][i] = 1
+        logical_z = np.zeros((1, colSize), dtype=np.uint8)
+        for i in range(distance):
+            logical_z[0][i * distance] = 1
         return [zMatrix, xMatrix, logical_z, logical_x]
     else:
         raise ValueError("Type must be either 'rotated' or 'unrotated'")
@@ -109,26 +138,15 @@ def decodeError(result,  zParityCheck, xParityCheck, logicZ, logicX, shots, p):
         fullZSyn = np.vstack([synZBits % 2, vSynZ])
         fullXSyn = np.vstack([synXBits % 2, vSynX])
 
-        print("fullZSyn", fullZSyn)
-        print("fullXSyn", fullXSyn)
-
         predZFlips = matchZ.decode_batch(fullZSyn)
         predXFlips = matchX.decode_batch(fullXSyn)
 
         #Extract pymatching result, calculate error rate for x and z
-        print(predZFlips)
-        print(predXFlips)
-
         obsZ = (dataBits @ logicZ.T) % 2
         obsX = (dataBits @ logicX.T) % 2
-        print("observeZ: ", obsZ)
-        print("observeX: ", obsX)
 
         logZErr = np.any(predZFlips != obsZ, axis=1)
         logXErr = np.any(predXFlips != obsX, axis=1)
-
-        print(logZErr)
-        print(logXErr)
 
         #Calculate the number of error detected and error rate
         numZErr = np.sum(logZErr)
@@ -153,7 +171,7 @@ def decodeError(result,  zParityCheck, xParityCheck, logicZ, logicX, shots, p):
 
 if __name__ == '__main__':
     pC1 = createParityCheck(3, "rotated")
-    circuit = sc.makeRotatedSC(3, 1, initState="0")
+    circuit = sc.makeRotatedSC(3, 1, initState="+")
     sim = AerSimulator()
     counts = sim.run(circuit, shots=200).result().get_counts()
     logicalErrors = decodeError(counts, pC1[0], pC1[1], pC1[2], pC1[3], 200, 0.02)
@@ -165,6 +183,7 @@ if __name__ == '__main__':
     print("-"*20)
 
     print(logicalErrors)
+
     pC2 = createParityCheck(3, "unrotated")
     print("Unrotated parity checks")
     print(pC2[0])
@@ -173,7 +192,7 @@ if __name__ == '__main__':
     print(pC2[3])
     print("-"*20)
 
-    circuit2 = sc.makeUnrotatedSC(3, 1, initState="0")
+    circuit2 = sc.makeUnrotatedSC(3, 1, initState="+")
     counts2 = sim.run(circuit2, shots=200).result().get_counts()
     logicalErrors2 = decodeError(counts2, pC2[0], pC2[1], pC2[2], pC2[3], 200, 0.02)
     print(logicalErrors2)

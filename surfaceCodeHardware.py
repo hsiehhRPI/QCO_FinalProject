@@ -7,7 +7,8 @@ import parseSurfaceCodeOutput as parse
 
 if __name__ == '__main__':
     print("Running hardware job")
-    backend = QiskitRuntimeService().backend("ibm_rensselaer")
+    service = QiskitRuntimeService()
+    backend = service.backend("ibm_rensselaer")
     #backend = FakeNighthawk()
     props_dict = backend.properties().to_dict()
 

@@ -1,14 +1,14 @@
 from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2 as Sampler
 import layout
-from qiskit_ibm_runtime.fake_provider import FakeNighthawk
+#from qiskit_ibm_runtime.fake_provider import FakeNighthawk
 import surfaceCode as sc
 import parseSurfaceCodeOutput as parse
 
 
 if __name__ == '__main__':
     print("Running hardware job")
-    #backend = QiskitRuntimeService().backend("ibm_rensselaer")
-    backend = FakeNighthawk()
+    backend = QiskitRuntimeService().backend("ibm_rensselaer")
+    #backend = FakeNighthawk()
     props_dict = backend.properties().to_dict()
 
     #Rotated surface code, distance = 3, initial state |0>

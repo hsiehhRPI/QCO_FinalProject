@@ -56,7 +56,7 @@ if __name__ == '__main__':
     #Set up sampler, we run the largest circuit first probably
     #Start with shot = 512
     sampler = Sampler(mode=backend)
-    shots = 3
+    shots = 512
     job = sampler.run([(isa_RSCD3_0, None, shots),
                        (isa_RSCD3_plus, None, shots),
                        (isa_RSCD5_0, None, shots),

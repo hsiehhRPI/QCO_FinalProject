@@ -1,5 +1,5 @@
 '''
-This file contains the functions that set up circuits in surfaceCode.py 
+This file contains the functions that set up circuits in surfaceCode.py
 for minimum weight perfect matching using pyMatching
 
 createParityCheck() creates matrices used in pyMatching for decoding the measured syndromes
@@ -93,6 +93,9 @@ def createParityCheck(distance:int, type:str):
         raise ValueError("Type must be either 'rotated' or 'unrotated'")
 
 def decodeError(result,  zParityCheck, xParityCheck, logicZ, logicX, shots, p):
+    numZErr = 0
+    numXErr = 0
+    shot = 0
     for outcome, count in result.items():
         #Extract the different outcomes measured
         #The order of the bit strings is reversed of the order that it is measured
@@ -131,72 +134,59 @@ def decodeError(result,  zParityCheck, xParityCheck, logicZ, logicX, shots, p):
             use_virtual_boundary_node=True)
 
         #Extract virtual syndrome from data qubit
-        vSynZ = (synZBits + zParityCheck @ dataBits) % 2
-        vSynX = (synXBits + xParityCheck @ dataBits) % 2
+        vSynZ = (zParityCheck @ dataBits) % 2
+        vSynX = (xParityCheck @ dataBits) % 2
 
-        #Combine virtual and measured syndrome to full syndrome before pymatching decode
-        fullZSyn = np.vstack([synZBits % 2, vSynZ])
-        fullXSyn = np.vstack([synXBits % 2, vSynX])
+        #Decoder process
+        #Yes it hurts the brain that Z syndrome measures X error
+        #and X syndrome measures Z error
 
-        predZFlips = matchZ.decode_batch(fullZSyn)
-        predXFlips = matchX.decode_batch(fullXSyn)
+        predKZFlips = matchZ.decode(synZBits)
+        predKXFlips = matchX.decode(synXBits)
 
         #Extract pymatching result, calculate error rate for x and z
         obsZ = (dataBits @ logicZ.T) % 2
         obsX = (dataBits @ logicX.T) % 2
 
-        logZErr = np.any(predZFlips != obsZ, axis=1)
-        logXErr = np.any(predXFlips != obsX, axis=1)
+
+        logZErr = np.any(predKZFlips != obsZ)
+        logXErr = np.any(predKXFlips != obsX)
+
 
         #Calculate the number of error detected and error rate
-        numZErr = np.sum(logZErr)
-        numXErr = np.sum(logXErr)
+        #print(f"shot {shot}, number of Z error: {np.sum(logZErr)}, number of X error: {np.sum(logXErr)}")
+        numZErr += np.sum(logZErr)
+        numXErr += np.sum(logXErr)
+        shot += 1
 
-        logZErrRate = numZErr / shots
-        logXErrRate = numXErr / shots
+    logZErrRate = numZErr / shots
+    logXErrRate = numXErr / shots
 
-        print(f"The number of z bit flip errors detected: {numZErr}")
-        print(f"The number of x bit flip errors detected: {numXErr}")
+    print(f"The number of z bit flip errors detected: {numZErr}")
+    print(f"The number of x bit flip errors detected: {numXErr}")
 
-        print(f"Logical Z error rate, from z syndromes: {logZErrRate}")
-        print(f"Logical X error rate, from x syndromes: {logXErrRate}")
+    print(f"Logical Z error rate, from z syndromes: {logZErrRate}")
+    print(f"Logical X error rate, from x syndromes: {logXErrRate}")
 
-        res = {}
-        res['numZErr'] = numZErr
-        res['numXErr'] = numXErr
-        res['logZErrRate'] = logZErrRate
-        res['logXErrRate'] = logXErrRate
+    res = {}
+    res['numZErr'] = numZErr
+    res['numXErr'] = numXErr
+    res['logZErrRate'] = logZErrRate
+    res['logXErrRate'] = logXErrRate
 
-        return res
+    return res
 
 if __name__ == '__main__':
-    pC1 = createParityCheck(3, "rotated")
-    circuit = sc.makeRotatedSC(3, 1, initState="+")
+    pC1 = createParityCheck(5, "rotated")
+    circuit = sc.makeRotatedSC(5, 1, initState="+")
     sim = AerSimulator()
-    counts = sim.run(circuit, shots=200).result().get_counts()
-    logicalErrors = decodeError(counts, pC1[0], pC1[1], pC1[2], pC1[3], 200, 0.02)
-    print("Rotated parity checks")
-    print(pC1[0])
-    print(pC1[1])
-    print(pC1[2])
-    print(pC1[3])
-    print("-"*20)
-
+    counts = sim.run(circuit, shots=512).result().get_counts()
+    logicalErrors = decodeError(counts, pC1[0], pC1[1], pC1[2], pC1[3], 512, 0.02)
     print(logicalErrors)
 
-    pC2 = createParityCheck(3, "unrotated")
-    print("Unrotated parity checks")
-    print(pC2[0])
-    print(pC2[1])
-    print(pC2[2])
-    print(pC2[3])
-    print("-"*20)
 
-    circuit2 = sc.makeUnrotatedSC(3, 1, initState="+")
-    counts2 = sim.run(circuit2, shots=200).result().get_counts()
-    logicalErrors2 = decodeError(counts2, pC2[0], pC2[1], pC2[2], pC2[3], 200, 0.02)
+    pC2 = createParityCheck(5, "unrotated")
+    circuit2 = sc.makeUnrotatedSC(5, 1, initState="+")
+    counts2 = sim.run(circuit2, shots=512).result().get_counts()
+    logicalErrors2 = decodeError(counts2, pC2[0], pC2[1], pC2[2], pC2[3], 512, 0.02)
     print(logicalErrors2)
-
-
-
-

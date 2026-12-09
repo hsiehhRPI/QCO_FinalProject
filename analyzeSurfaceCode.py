@@ -32,7 +32,7 @@ if __name__ == '__main__':
     distances = [3, 3, 5, 5]
     sim = AerSimulator()
     shots = [512, 1024, 2048]
-    
+
     noiselessAer = {"simulation":"NoiselessAer", "PhysicalErr": physError}
     for j in range(len(shots)):
         shotAnalysis = {}
@@ -64,9 +64,9 @@ if __name__ == '__main__':
             shotAnalysis[f"U{distances[i]}_{states[i]}"] = unrotResult
         noiselessAer[f"{shots[j]}"] = shotAnalysis
     parse.write_results("analysis/noiselessAer.json", noiselessAer)
-    
+
     print("\n\n\n Noiseless Simulation Complete, starting Noisy Aer Simulation \n\n\n")
-    
+
     #2.) Noisy Aer Simulation
     #Uses IBM FakeNighthawk as backend
     backend = FakeNighthawk()
@@ -88,6 +88,7 @@ if __name__ == '__main__':
             isa_ucirc = layout.transpileForHardware(
                 backend, uCircuit, layout.mapSurfaceCodev1(backend, uCircuit), 1)
             pC2 = dpm.createParityCheck(distances[i], "unrotated")
+
             unrotResult = {"type":"unrotated", "distance":distances[i], "initState":states[i]}
             #Run the noise simulations
             for name, cfg in noise.PRESETS.items():
@@ -95,20 +96,20 @@ if __name__ == '__main__':
                 rcounts = noise.run(isa_rcirc, backend, cfg, shots=shots[j], seed=1)
                 #Decode the result
                 rotLogErr = dpm.decodeError(rcounts, pC1[0], pC1[1], pC1[2], pC1[3], shots[j], physError)
-                rotResult["NoiseType"] = name
-                rotResult["logicalErrors"] = rotLogErr
+                rotResult[f"{name}_logicalErrors"] = rotLogErr
 
                 #The same for unrotated circuit,
                 ucounts = noise.run(isa_ucirc, backend, cfg, shots=shots[j], seed=1)
                 # Decode the result
                 unrotLogErr = dpm.decodeError(ucounts, pC2[0], pC2[1], pC2[2], pC2[3], shots[j], physError)
-                unrotResult["NoiseType"] = name
-                unrotResult["logicalErrors"] = unrotLogErr
+                unrotResult[f"{name}_logicalErrors"] = unrotLogErr
+
+                #Update the result
                 shotAnalysis[f"R{distances[i]}_{states[i]}_{name}"] = rotResult
                 shotAnalysis[f"U{distances[i]}_{states[i]}_{name}"] = unrotResult
         noisyAer[f"{shots[j]}"] = shotAnalysis
     parse.write_results("analysis/noisyAer.json", noisyAer)
-    
+
 
     #3.) Hardware result analysis
     hardware={"simulation":"Hardware", "PhysicalErr": physError}
@@ -126,7 +127,7 @@ if __name__ == '__main__':
     for i in range(len(shots)):
         #Get the bitstring recorded from hardware result json
         shot = {}
-        with open(f"surfaceCode_hardware{shots[i]}.json", "r", encoding="utf-8") as file:
+        with open(f"scHardwareResult/surfaceCode_hardware{shots[i]}.json", "r", encoding="utf-8") as file:
             data = json.load(file)
         #Format it into usable format for decode function
         for j in range(8):

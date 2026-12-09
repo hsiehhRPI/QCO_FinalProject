@@ -1,0 +1,243 @@
+{
+  "simulation": "NoiselessAer",
+  "shots": 5000,
+  "rounds": 3,
+  "hardware_file": "data/raw/repetition_hw_ibm_rensselaer_20261207_100814.json",
+  "job_id": "dcb1dqsaia7s73es7cag",
+  "5000": {
+    "ZZ3_0": {
+      "type": "repetition",
+      "check": "ZZ",
+      "distance": 3,
+      "initState": "0",
+      "physical_qubits": [
+        86,
+        106,
+        115,
+        96,
+        105
+      ],
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0,
+        "numErrMajority": 0,
+        "majorityErrRate": 0.0
+      }
+    },
+    "ZZ5_0": {
+      "type": "repetition",
+      "check": "ZZ",
+      "distance": 5,
+      "initState": "0",
+      "physical_qubits": [
+        32,
+        12,
+        14,
+        25,
+        27,
+        22,
+        13,
+        24,
+        26
+      ],
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0,
+        "numErrMajority": 0,
+        "majorityErrRate": 0.0
+      }
+    },
+    "ZZ7_0": {
+      "type": "repetition",
+      "check": "ZZ",
+      "distance": 7,
+      "initState": "0",
+      "physical_qubits": [
+        1,
+        12,
+        14,
+        25,
+        27,
+        18,
+        9,
+        11,
+        13,
+        24,
+        26,
+        28,
+        19
+      ],
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0,
+        "numErrMajority": 0,
+        "majorityErrRate": 0.0
+      }
+    },
+    "XX3_plus": {
+      "type": "repetition",
+      "check": "XX",
+      "distance": 3,
+      "initState": "+",
+      "physical_qubits": [
+        97,
+        108,
+        119,
+        107,
+        109
+      ],
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0,
+        "numErrMajority": 0,
+        "majorityErrRate": 0.0
+      }
+    },
+    "XX5_plus": {
+      "type": "repetition",
+      "check": "XX",
+      "distance": 5,
+      "initState": "+",
+      "physical_qubits": [
+        32,
+        23,
+        14,
+        25,
+        27,
+        22,
+        13,
+        24,
+        26
+      ],
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0,
+        "numErrMajority": 0,
+        "majorityErrRate": 0.0
+      }
+    },
+    "XX7_plus": {
+      "type": "repetition",
+      "check": "XX",
+      "distance": 7,
+      "initState": "+",
+      "physical_qubits": [
+        1,
+        21,
+        23,
+        14,
+        25,
+        27,
+        18,
+        11,
+        22,
+        13,
+        24,
+        26,
+        28
+      ],
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0,
+        "numErrMajority": 0,
+        "majorityErrRate": 0.0
+      }
+    },
+    "U_ZZ3_0": {
+      "type": "unencoded",
+      "check": "ZZ",
+      "distance": 3,
+      "initState": "0",
+      "physical_qubits": [
+        86
+      ],
+      "wait_dt": 3481,
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0
+      }
+    },
+    "U_ZZ5_0": {
+      "type": "unencoded",
+      "check": "ZZ",
+      "distance": 5,
+      "initState": "0",
+      "physical_qubits": [
+        32
+      ],
+      "wait_dt": 3451,
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0
+      }
+    },
+    "U_ZZ7_0": {
+      "type": "unencoded",
+      "check": "ZZ",
+      "distance": 7,
+      "initState": "0",
+      "physical_qubits": [
+        1
+      ],
+      "wait_dt": 3496,
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0
+      }
+    },
+    "U_XX3_plus": {
+      "type": "unencoded",
+      "check": "XX",
+      "distance": 3,
+      "initState": "+",
+      "physical_qubits": [
+        97
+      ],
+      "wait_dt": 3497,
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0
+      }
+    },
+    "U_XX5_plus": {
+      "type": "unencoded",
+      "check": "XX",
+      "distance": 5,
+      "initState": "+",
+      "physical_qubits": [
+        32
+      ],
+      "wait_dt": 3497,
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0
+      }
+    },
+    "U_XX7_plus": {
+      "type": "unencoded",
+      "check": "XX",
+      "distance": 7,
+      "initState": "+",
+      "physical_qubits": [
+        1
+      ],
+      "wait_dt": 3542,
+      "logicalErrors": {
+        "numErr": 0,
+        "logErrRate": 0.0,
+        "stdErr": 0.0
+      }
+    }
+  }
+}

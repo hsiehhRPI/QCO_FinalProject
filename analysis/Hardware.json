@@ -1,0 +1,274 @@
+{
+  "simulation": "Hardware",
+  "PhysicalErr": 0.05,
+  "512": {
+    "RSCD3_0": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 48,
+        "numXErr": 180,
+        "logZErrRate": 0.09375,
+        "logXErrRate": 0.3515625
+      }
+    },
+    "RSCD3_plus": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 236,
+        "numXErr": 86,
+        "logZErrRate": 0.4609375,
+        "logXErrRate": 0.16796875
+      }
+    },
+    "RSCD5_0": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 83,
+        "numXErr": 248,
+        "logZErrRate": 0.162109375,
+        "logXErrRate": 0.484375
+      }
+    },
+    "RSCD5_plus": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 267,
+        "numXErr": 250,
+        "logZErrRate": 0.521484375,
+        "logXErrRate": 0.48828125
+      }
+    },
+    "USCD3_0": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 62,
+        "numXErr": 246,
+        "logZErrRate": 0.12109375,
+        "logXErrRate": 0.48046875
+      }
+    },
+    "USCD3_plus": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 252,
+        "numXErr": 173,
+        "logZErrRate": 0.4921875,
+        "logXErrRate": 0.337890625
+      }
+    },
+    "USCD5_0": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 181,
+        "numXErr": 249,
+        "logZErrRate": 0.353515625,
+        "logXErrRate": 0.486328125
+      }
+    },
+    "USCD5_plus": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 250,
+        "numXErr": 256,
+        "logZErrRate": 0.48828125,
+        "logXErrRate": 0.5
+      }
+    }
+  },
+  "1024": {
+    "RSCD3_0": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 81,
+        "numXErr": 272,
+        "logZErrRate": 0.0791015625,
+        "logXErrRate": 0.265625
+      }
+    },
+    "RSCD3_plus": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 402,
+        "numXErr": 161,
+        "logZErrRate": 0.392578125,
+        "logXErrRate": 0.1572265625
+      }
+    },
+    "RSCD5_0": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 145,
+        "numXErr": 508,
+        "logZErrRate": 0.1416015625,
+        "logXErrRate": 0.49609375
+      }
+    },
+    "RSCD5_plus": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 528,
+        "numXErr": 499,
+        "logZErrRate": 0.515625,
+        "logXErrRate": 0.4873046875
+      }
+    },
+    "USCD3_0": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 140,
+        "numXErr": 490,
+        "logZErrRate": 0.13671875,
+        "logXErrRate": 0.478515625
+      }
+    },
+    "USCD3_plus": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 517,
+        "numXErr": 323,
+        "logZErrRate": 0.5048828125,
+        "logXErrRate": 0.3154296875
+      }
+    },
+    "USCD5_0": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 385,
+        "numXErr": 529,
+        "logZErrRate": 0.3759765625,
+        "logXErrRate": 0.5166015625
+      }
+    },
+    "USCD5_plus": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 494,
+        "numXErr": 521,
+        "logZErrRate": 0.482421875,
+        "logXErrRate": 0.5087890625
+      }
+    }
+  },
+  "2048": {
+    "RSCD3_0": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 160,
+        "numXErr": 403,
+        "logZErrRate": 0.078125,
+        "logXErrRate": 0.19677734375
+      }
+    },
+    "RSCD3_plus": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 777,
+        "numXErr": 340,
+        "logZErrRate": 0.37939453125,
+        "logXErrRate": 0.166015625
+      }
+    },
+    "RSCD5_0": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 322,
+        "numXErr": 1048,
+        "logZErrRate": 0.1572265625,
+        "logXErrRate": 0.51171875
+      }
+    },
+    "RSCD5_plus": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 1031,
+        "numXErr": 1032,
+        "logZErrRate": 0.50341796875,
+        "logXErrRate": 0.50390625
+      }
+    },
+    "USCD3_0": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 209,
+        "numXErr": 914,
+        "logZErrRate": 0.10205078125,
+        "logXErrRate": 0.4462890625
+      }
+    },
+    "USCD3_plus": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 1020,
+        "numXErr": 694,
+        "logZErrRate": 0.498046875,
+        "logXErrRate": 0.3388671875
+      }
+    },
+    "USCD5_0": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "logicalErrors": {
+        "numZErr": 736,
+        "numXErr": 1024,
+        "logZErrRate": 0.359375,
+        "logXErrRate": 0.5
+      }
+    },
+    "USCD5_plus": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "logicalErrors": {
+        "numZErr": 1031,
+        "numXErr": 1018,
+        "logZErrRate": 0.50341796875,
+        "logXErrRate": 0.4970703125
+      }
+    }
+  }
+}

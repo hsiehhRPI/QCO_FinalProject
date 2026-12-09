@@ -1,0 +1,2314 @@
+{
+  "simulation": "NoisyAer",
+  "PhysicalErr": 0.05,
+  "512": {
+    "R3_0_ideal": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 46,
+        "numXErr": 153,
+        "logZErrRate": 0.08984375,
+        "logXErrRate": 0.298828125
+      }
+    },
+    "U3_0_ideal": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 58,
+        "numXErr": 270,
+        "logZErrRate": 0.11328125,
+        "logXErrRate": 0.52734375
+      }
+    },
+    "R3_0_gate_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 46,
+        "numXErr": 153,
+        "logZErrRate": 0.08984375,
+        "logXErrRate": 0.298828125
+      }
+    },
+    "U3_0_gate_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 58,
+        "numXErr": 270,
+        "logZErrRate": 0.11328125,
+        "logXErrRate": 0.52734375
+      }
+    },
+    "R3_0_readout_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 46,
+        "numXErr": 153,
+        "logZErrRate": 0.08984375,
+        "logXErrRate": 0.298828125
+      }
+    },
+    "U3_0_readout_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 58,
+        "numXErr": 270,
+        "logZErrRate": 0.11328125,
+        "logXErrRate": 0.52734375
+      }
+    },
+    "R3_0_idle_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 46,
+        "numXErr": 153,
+        "logZErrRate": 0.08984375,
+        "logXErrRate": 0.298828125
+      }
+    },
+    "U3_0_idle_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 58,
+        "numXErr": 270,
+        "logZErrRate": 0.11328125,
+        "logXErrRate": 0.52734375
+      }
+    },
+    "R3_0_crosstalk_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 46,
+        "numXErr": 153,
+        "logZErrRate": 0.08984375,
+        "logXErrRate": 0.298828125
+      }
+    },
+    "U3_0_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 58,
+        "numXErr": 270,
+        "logZErrRate": 0.11328125,
+        "logXErrRate": 0.52734375
+      }
+    },
+    "R3_0_independent": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 46,
+        "numXErr": 153,
+        "logZErrRate": 0.08984375,
+        "logXErrRate": 0.298828125
+      }
+    },
+    "U3_0_independent": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 58,
+        "numXErr": 270,
+        "logZErrRate": 0.11328125,
+        "logXErrRate": 0.52734375
+      }
+    },
+    "R3_0_full": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 46,
+        "numXErr": 153,
+        "logZErrRate": 0.08984375,
+        "logXErrRate": 0.298828125
+      }
+    },
+    "U3_0_full": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 58,
+        "numXErr": 270,
+        "logZErrRate": 0.11328125,
+        "logXErrRate": 0.52734375
+      }
+    },
+    "R3_0_full_short_meas": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 46,
+        "numXErr": 153,
+        "logZErrRate": 0.08984375,
+        "logXErrRate": 0.298828125
+      }
+    },
+    "U3_0_full_short_meas": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 58,
+        "numXErr": 270,
+        "logZErrRate": 0.11328125,
+        "logXErrRate": 0.52734375
+      }
+    },
+    "R3_+_ideal": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 166,
+        "numXErr": 31,
+        "logZErrRate": 0.32421875,
+        "logXErrRate": 0.060546875
+      }
+    },
+    "U3_+_ideal": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 261,
+        "numXErr": 78,
+        "logZErrRate": 0.509765625,
+        "logXErrRate": 0.15234375
+      }
+    },
+    "R3_+_gate_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 166,
+        "numXErr": 31,
+        "logZErrRate": 0.32421875,
+        "logXErrRate": 0.060546875
+      }
+    },
+    "U3_+_gate_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 261,
+        "numXErr": 78,
+        "logZErrRate": 0.509765625,
+        "logXErrRate": 0.15234375
+      }
+    },
+    "R3_+_readout_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 166,
+        "numXErr": 31,
+        "logZErrRate": 0.32421875,
+        "logXErrRate": 0.060546875
+      }
+    },
+    "U3_+_readout_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 261,
+        "numXErr": 78,
+        "logZErrRate": 0.509765625,
+        "logXErrRate": 0.15234375
+      }
+    },
+    "R3_+_idle_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 166,
+        "numXErr": 31,
+        "logZErrRate": 0.32421875,
+        "logXErrRate": 0.060546875
+      }
+    },
+    "U3_+_idle_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 261,
+        "numXErr": 78,
+        "logZErrRate": 0.509765625,
+        "logXErrRate": 0.15234375
+      }
+    },
+    "R3_+_crosstalk_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 166,
+        "numXErr": 31,
+        "logZErrRate": 0.32421875,
+        "logXErrRate": 0.060546875
+      }
+    },
+    "U3_+_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 261,
+        "numXErr": 78,
+        "logZErrRate": 0.509765625,
+        "logXErrRate": 0.15234375
+      }
+    },
+    "R3_+_independent": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 166,
+        "numXErr": 31,
+        "logZErrRate": 0.32421875,
+        "logXErrRate": 0.060546875
+      }
+    },
+    "U3_+_independent": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 261,
+        "numXErr": 78,
+        "logZErrRate": 0.509765625,
+        "logXErrRate": 0.15234375
+      }
+    },
+    "R3_+_full": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 166,
+        "numXErr": 31,
+        "logZErrRate": 0.32421875,
+        "logXErrRate": 0.060546875
+      }
+    },
+    "U3_+_full": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 261,
+        "numXErr": 78,
+        "logZErrRate": 0.509765625,
+        "logXErrRate": 0.15234375
+      }
+    },
+    "R3_+_full_short_meas": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 166,
+        "numXErr": 31,
+        "logZErrRate": 0.32421875,
+        "logXErrRate": 0.060546875
+      }
+    },
+    "U3_+_full_short_meas": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 261,
+        "numXErr": 78,
+        "logZErrRate": 0.509765625,
+        "logXErrRate": 0.15234375
+      }
+    },
+    "R5_0_ideal": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 116,
+        "numXErr": 249,
+        "logZErrRate": 0.2265625,
+        "logXErrRate": 0.486328125
+      }
+    },
+    "U5_0_ideal": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 188,
+        "numXErr": 240,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.46875
+      }
+    },
+    "R5_0_gate_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 116,
+        "numXErr": 249,
+        "logZErrRate": 0.2265625,
+        "logXErrRate": 0.486328125
+      }
+    },
+    "U5_0_gate_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 188,
+        "numXErr": 240,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.46875
+      }
+    },
+    "R5_0_readout_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 116,
+        "numXErr": 249,
+        "logZErrRate": 0.2265625,
+        "logXErrRate": 0.486328125
+      }
+    },
+    "U5_0_readout_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 188,
+        "numXErr": 240,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.46875
+      }
+    },
+    "R5_0_idle_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 116,
+        "numXErr": 249,
+        "logZErrRate": 0.2265625,
+        "logXErrRate": 0.486328125
+      }
+    },
+    "U5_0_idle_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 188,
+        "numXErr": 240,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.46875
+      }
+    },
+    "R5_0_crosstalk_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 116,
+        "numXErr": 249,
+        "logZErrRate": 0.2265625,
+        "logXErrRate": 0.486328125
+      }
+    },
+    "U5_0_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 188,
+        "numXErr": 240,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.46875
+      }
+    },
+    "R5_0_independent": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 116,
+        "numXErr": 249,
+        "logZErrRate": 0.2265625,
+        "logXErrRate": 0.486328125
+      }
+    },
+    "U5_0_independent": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 188,
+        "numXErr": 240,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.46875
+      }
+    },
+    "R5_0_full": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 116,
+        "numXErr": 249,
+        "logZErrRate": 0.2265625,
+        "logXErrRate": 0.486328125
+      }
+    },
+    "U5_0_full": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 188,
+        "numXErr": 240,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.46875
+      }
+    },
+    "R5_0_full_short_meas": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 116,
+        "numXErr": 249,
+        "logZErrRate": 0.2265625,
+        "logXErrRate": 0.486328125
+      }
+    },
+    "U5_0_full_short_meas": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 188,
+        "numXErr": 240,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.46875
+      }
+    },
+    "R5_+_ideal": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 257,
+        "numXErr": 99,
+        "logZErrRate": 0.501953125,
+        "logXErrRate": 0.193359375
+      }
+    },
+    "U5_+_ideal": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 248,
+        "numXErr": 199,
+        "logZErrRate": 0.484375,
+        "logXErrRate": 0.388671875
+      }
+    },
+    "R5_+_gate_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 257,
+        "numXErr": 99,
+        "logZErrRate": 0.501953125,
+        "logXErrRate": 0.193359375
+      }
+    },
+    "U5_+_gate_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 248,
+        "numXErr": 199,
+        "logZErrRate": 0.484375,
+        "logXErrRate": 0.388671875
+      }
+    },
+    "R5_+_readout_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 257,
+        "numXErr": 99,
+        "logZErrRate": 0.501953125,
+        "logXErrRate": 0.193359375
+      }
+    },
+    "U5_+_readout_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 248,
+        "numXErr": 199,
+        "logZErrRate": 0.484375,
+        "logXErrRate": 0.388671875
+      }
+    },
+    "R5_+_idle_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 257,
+        "numXErr": 99,
+        "logZErrRate": 0.501953125,
+        "logXErrRate": 0.193359375
+      }
+    },
+    "U5_+_idle_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 248,
+        "numXErr": 199,
+        "logZErrRate": 0.484375,
+        "logXErrRate": 0.388671875
+      }
+    },
+    "R5_+_crosstalk_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 257,
+        "numXErr": 99,
+        "logZErrRate": 0.501953125,
+        "logXErrRate": 0.193359375
+      }
+    },
+    "U5_+_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 248,
+        "numXErr": 199,
+        "logZErrRate": 0.484375,
+        "logXErrRate": 0.388671875
+      }
+    },
+    "R5_+_independent": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 257,
+        "numXErr": 99,
+        "logZErrRate": 0.501953125,
+        "logXErrRate": 0.193359375
+      }
+    },
+    "U5_+_independent": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 248,
+        "numXErr": 199,
+        "logZErrRate": 0.484375,
+        "logXErrRate": 0.388671875
+      }
+    },
+    "R5_+_full": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 257,
+        "numXErr": 99,
+        "logZErrRate": 0.501953125,
+        "logXErrRate": 0.193359375
+      }
+    },
+    "U5_+_full": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 248,
+        "numXErr": 199,
+        "logZErrRate": 0.484375,
+        "logXErrRate": 0.388671875
+      }
+    },
+    "R5_+_full_short_meas": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 257,
+        "numXErr": 99,
+        "logZErrRate": 0.501953125,
+        "logXErrRate": 0.193359375
+      }
+    },
+    "U5_+_full_short_meas": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 248,
+        "numXErr": 199,
+        "logZErrRate": 0.484375,
+        "logXErrRate": 0.388671875
+      }
+    }
+  },
+  "1024": {
+    "R3_0_ideal": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 85,
+        "numXErr": 244,
+        "logZErrRate": 0.0830078125,
+        "logXErrRate": 0.23828125
+      }
+    },
+    "U3_0_ideal": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 112,
+        "numXErr": 517,
+        "logZErrRate": 0.109375,
+        "logXErrRate": 0.5048828125
+      }
+    },
+    "R3_0_gate_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 85,
+        "numXErr": 244,
+        "logZErrRate": 0.0830078125,
+        "logXErrRate": 0.23828125
+      }
+    },
+    "U3_0_gate_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 112,
+        "numXErr": 517,
+        "logZErrRate": 0.109375,
+        "logXErrRate": 0.5048828125
+      }
+    },
+    "R3_0_readout_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 85,
+        "numXErr": 244,
+        "logZErrRate": 0.0830078125,
+        "logXErrRate": 0.23828125
+      }
+    },
+    "U3_0_readout_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 112,
+        "numXErr": 517,
+        "logZErrRate": 0.109375,
+        "logXErrRate": 0.5048828125
+      }
+    },
+    "R3_0_idle_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 85,
+        "numXErr": 244,
+        "logZErrRate": 0.0830078125,
+        "logXErrRate": 0.23828125
+      }
+    },
+    "U3_0_idle_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 112,
+        "numXErr": 517,
+        "logZErrRate": 0.109375,
+        "logXErrRate": 0.5048828125
+      }
+    },
+    "R3_0_crosstalk_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 85,
+        "numXErr": 244,
+        "logZErrRate": 0.0830078125,
+        "logXErrRate": 0.23828125
+      }
+    },
+    "U3_0_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 112,
+        "numXErr": 517,
+        "logZErrRate": 0.109375,
+        "logXErrRate": 0.5048828125
+      }
+    },
+    "R3_0_independent": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 85,
+        "numXErr": 244,
+        "logZErrRate": 0.0830078125,
+        "logXErrRate": 0.23828125
+      }
+    },
+    "U3_0_independent": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 112,
+        "numXErr": 517,
+        "logZErrRate": 0.109375,
+        "logXErrRate": 0.5048828125
+      }
+    },
+    "R3_0_full": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 85,
+        "numXErr": 244,
+        "logZErrRate": 0.0830078125,
+        "logXErrRate": 0.23828125
+      }
+    },
+    "U3_0_full": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 112,
+        "numXErr": 517,
+        "logZErrRate": 0.109375,
+        "logXErrRate": 0.5048828125
+      }
+    },
+    "R3_0_full_short_meas": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 85,
+        "numXErr": 244,
+        "logZErrRate": 0.0830078125,
+        "logXErrRate": 0.23828125
+      }
+    },
+    "U3_0_full_short_meas": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 112,
+        "numXErr": 517,
+        "logZErrRate": 0.109375,
+        "logXErrRate": 0.5048828125
+      }
+    },
+    "R3_+_ideal": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 243,
+        "numXErr": 53,
+        "logZErrRate": 0.2373046875,
+        "logXErrRate": 0.0517578125
+      }
+    },
+    "U3_+_ideal": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 520,
+        "numXErr": 140,
+        "logZErrRate": 0.5078125,
+        "logXErrRate": 0.13671875
+      }
+    },
+    "R3_+_gate_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 243,
+        "numXErr": 53,
+        "logZErrRate": 0.2373046875,
+        "logXErrRate": 0.0517578125
+      }
+    },
+    "U3_+_gate_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 520,
+        "numXErr": 140,
+        "logZErrRate": 0.5078125,
+        "logXErrRate": 0.13671875
+      }
+    },
+    "R3_+_readout_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 243,
+        "numXErr": 53,
+        "logZErrRate": 0.2373046875,
+        "logXErrRate": 0.0517578125
+      }
+    },
+    "U3_+_readout_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 520,
+        "numXErr": 140,
+        "logZErrRate": 0.5078125,
+        "logXErrRate": 0.13671875
+      }
+    },
+    "R3_+_idle_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 243,
+        "numXErr": 53,
+        "logZErrRate": 0.2373046875,
+        "logXErrRate": 0.0517578125
+      }
+    },
+    "U3_+_idle_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 520,
+        "numXErr": 140,
+        "logZErrRate": 0.5078125,
+        "logXErrRate": 0.13671875
+      }
+    },
+    "R3_+_crosstalk_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 243,
+        "numXErr": 53,
+        "logZErrRate": 0.2373046875,
+        "logXErrRate": 0.0517578125
+      }
+    },
+    "U3_+_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 520,
+        "numXErr": 140,
+        "logZErrRate": 0.5078125,
+        "logXErrRate": 0.13671875
+      }
+    },
+    "R3_+_independent": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 243,
+        "numXErr": 53,
+        "logZErrRate": 0.2373046875,
+        "logXErrRate": 0.0517578125
+      }
+    },
+    "U3_+_independent": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 520,
+        "numXErr": 140,
+        "logZErrRate": 0.5078125,
+        "logXErrRate": 0.13671875
+      }
+    },
+    "R3_+_full": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 243,
+        "numXErr": 53,
+        "logZErrRate": 0.2373046875,
+        "logXErrRate": 0.0517578125
+      }
+    },
+    "U3_+_full": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 520,
+        "numXErr": 140,
+        "logZErrRate": 0.5078125,
+        "logXErrRate": 0.13671875
+      }
+    },
+    "R3_+_full_short_meas": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 243,
+        "numXErr": 53,
+        "logZErrRate": 0.2373046875,
+        "logXErrRate": 0.0517578125
+      }
+    },
+    "U3_+_full_short_meas": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 520,
+        "numXErr": 140,
+        "logZErrRate": 0.5078125,
+        "logXErrRate": 0.13671875
+      }
+    },
+    "R5_0_ideal": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 230,
+        "numXErr": 505,
+        "logZErrRate": 0.224609375,
+        "logXErrRate": 0.4931640625
+      }
+    },
+    "U5_0_ideal": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 376,
+        "numXErr": 500,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.48828125
+      }
+    },
+    "R5_0_gate_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 230,
+        "numXErr": 505,
+        "logZErrRate": 0.224609375,
+        "logXErrRate": 0.4931640625
+      }
+    },
+    "U5_0_gate_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 376,
+        "numXErr": 500,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.48828125
+      }
+    },
+    "R5_0_readout_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 230,
+        "numXErr": 505,
+        "logZErrRate": 0.224609375,
+        "logXErrRate": 0.4931640625
+      }
+    },
+    "U5_0_readout_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 376,
+        "numXErr": 500,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.48828125
+      }
+    },
+    "R5_0_idle_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 230,
+        "numXErr": 505,
+        "logZErrRate": 0.224609375,
+        "logXErrRate": 0.4931640625
+      }
+    },
+    "U5_0_idle_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 376,
+        "numXErr": 500,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.48828125
+      }
+    },
+    "R5_0_crosstalk_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 230,
+        "numXErr": 505,
+        "logZErrRate": 0.224609375,
+        "logXErrRate": 0.4931640625
+      }
+    },
+    "U5_0_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 376,
+        "numXErr": 500,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.48828125
+      }
+    },
+    "R5_0_independent": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 230,
+        "numXErr": 505,
+        "logZErrRate": 0.224609375,
+        "logXErrRate": 0.4931640625
+      }
+    },
+    "U5_0_independent": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 376,
+        "numXErr": 500,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.48828125
+      }
+    },
+    "R5_0_full": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 230,
+        "numXErr": 505,
+        "logZErrRate": 0.224609375,
+        "logXErrRate": 0.4931640625
+      }
+    },
+    "U5_0_full": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 376,
+        "numXErr": 500,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.48828125
+      }
+    },
+    "R5_0_full_short_meas": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 230,
+        "numXErr": 505,
+        "logZErrRate": 0.224609375,
+        "logXErrRate": 0.4931640625
+      }
+    },
+    "U5_0_full_short_meas": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 376,
+        "numXErr": 500,
+        "logZErrRate": 0.3671875,
+        "logXErrRate": 0.48828125
+      }
+    },
+    "R5_+_ideal": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 518,
+        "numXErr": 190,
+        "logZErrRate": 0.505859375,
+        "logXErrRate": 0.185546875
+      }
+    },
+    "U5_+_ideal": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 519,
+        "numXErr": 433,
+        "logZErrRate": 0.5068359375,
+        "logXErrRate": 0.4228515625
+      }
+    },
+    "R5_+_gate_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 518,
+        "numXErr": 190,
+        "logZErrRate": 0.505859375,
+        "logXErrRate": 0.185546875
+      }
+    },
+    "U5_+_gate_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 519,
+        "numXErr": 433,
+        "logZErrRate": 0.5068359375,
+        "logXErrRate": 0.4228515625
+      }
+    },
+    "R5_+_readout_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 518,
+        "numXErr": 190,
+        "logZErrRate": 0.505859375,
+        "logXErrRate": 0.185546875
+      }
+    },
+    "U5_+_readout_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 519,
+        "numXErr": 433,
+        "logZErrRate": 0.5068359375,
+        "logXErrRate": 0.4228515625
+      }
+    },
+    "R5_+_idle_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 518,
+        "numXErr": 190,
+        "logZErrRate": 0.505859375,
+        "logXErrRate": 0.185546875
+      }
+    },
+    "U5_+_idle_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 519,
+        "numXErr": 433,
+        "logZErrRate": 0.5068359375,
+        "logXErrRate": 0.4228515625
+      }
+    },
+    "R5_+_crosstalk_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 518,
+        "numXErr": 190,
+        "logZErrRate": 0.505859375,
+        "logXErrRate": 0.185546875
+      }
+    },
+    "U5_+_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 519,
+        "numXErr": 433,
+        "logZErrRate": 0.5068359375,
+        "logXErrRate": 0.4228515625
+      }
+    },
+    "R5_+_independent": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 518,
+        "numXErr": 190,
+        "logZErrRate": 0.505859375,
+        "logXErrRate": 0.185546875
+      }
+    },
+    "U5_+_independent": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 519,
+        "numXErr": 433,
+        "logZErrRate": 0.5068359375,
+        "logXErrRate": 0.4228515625
+      }
+    },
+    "R5_+_full": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 518,
+        "numXErr": 190,
+        "logZErrRate": 0.505859375,
+        "logXErrRate": 0.185546875
+      }
+    },
+    "U5_+_full": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 519,
+        "numXErr": 433,
+        "logZErrRate": 0.5068359375,
+        "logXErrRate": 0.4228515625
+      }
+    },
+    "R5_+_full_short_meas": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 518,
+        "numXErr": 190,
+        "logZErrRate": 0.505859375,
+        "logXErrRate": 0.185546875
+      }
+    },
+    "U5_+_full_short_meas": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 519,
+        "numXErr": 433,
+        "logZErrRate": 0.5068359375,
+        "logXErrRate": 0.4228515625
+      }
+    }
+  },
+  "2048": {
+    "R3_0_ideal": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 171,
+        "numXErr": 370,
+        "logZErrRate": 0.08349609375,
+        "logXErrRate": 0.1806640625
+      }
+    },
+    "U3_0_ideal": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 217,
+        "numXErr": 991,
+        "logZErrRate": 0.10595703125,
+        "logXErrRate": 0.48388671875
+      }
+    },
+    "R3_0_gate_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 171,
+        "numXErr": 370,
+        "logZErrRate": 0.08349609375,
+        "logXErrRate": 0.1806640625
+      }
+    },
+    "U3_0_gate_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 217,
+        "numXErr": 991,
+        "logZErrRate": 0.10595703125,
+        "logXErrRate": 0.48388671875
+      }
+    },
+    "R3_0_readout_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 171,
+        "numXErr": 370,
+        "logZErrRate": 0.08349609375,
+        "logXErrRate": 0.1806640625
+      }
+    },
+    "U3_0_readout_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 217,
+        "numXErr": 991,
+        "logZErrRate": 0.10595703125,
+        "logXErrRate": 0.48388671875
+      }
+    },
+    "R3_0_idle_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 171,
+        "numXErr": 370,
+        "logZErrRate": 0.08349609375,
+        "logXErrRate": 0.1806640625
+      }
+    },
+    "U3_0_idle_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 217,
+        "numXErr": 991,
+        "logZErrRate": 0.10595703125,
+        "logXErrRate": 0.48388671875
+      }
+    },
+    "R3_0_crosstalk_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 171,
+        "numXErr": 370,
+        "logZErrRate": 0.08349609375,
+        "logXErrRate": 0.1806640625
+      }
+    },
+    "U3_0_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 217,
+        "numXErr": 991,
+        "logZErrRate": 0.10595703125,
+        "logXErrRate": 0.48388671875
+      }
+    },
+    "R3_0_independent": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 171,
+        "numXErr": 370,
+        "logZErrRate": 0.08349609375,
+        "logXErrRate": 0.1806640625
+      }
+    },
+    "U3_0_independent": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 217,
+        "numXErr": 991,
+        "logZErrRate": 0.10595703125,
+        "logXErrRate": 0.48388671875
+      }
+    },
+    "R3_0_full": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 171,
+        "numXErr": 370,
+        "logZErrRate": 0.08349609375,
+        "logXErrRate": 0.1806640625
+      }
+    },
+    "U3_0_full": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 217,
+        "numXErr": 991,
+        "logZErrRate": 0.10595703125,
+        "logXErrRate": 0.48388671875
+      }
+    },
+    "R3_0_full_short_meas": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 171,
+        "numXErr": 370,
+        "logZErrRate": 0.08349609375,
+        "logXErrRate": 0.1806640625
+      }
+    },
+    "U3_0_full_short_meas": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 217,
+        "numXErr": 991,
+        "logZErrRate": 0.10595703125,
+        "logXErrRate": 0.48388671875
+      }
+    },
+    "R3_+_ideal": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 360,
+        "numXErr": 120,
+        "logZErrRate": 0.17578125,
+        "logXErrRate": 0.05859375
+      }
+    },
+    "U3_+_ideal": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 975,
+        "numXErr": 286,
+        "logZErrRate": 0.47607421875,
+        "logXErrRate": 0.1396484375
+      }
+    },
+    "R3_+_gate_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 360,
+        "numXErr": 120,
+        "logZErrRate": 0.17578125,
+        "logXErrRate": 0.05859375
+      }
+    },
+    "U3_+_gate_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 975,
+        "numXErr": 286,
+        "logZErrRate": 0.47607421875,
+        "logXErrRate": 0.1396484375
+      }
+    },
+    "R3_+_readout_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 360,
+        "numXErr": 120,
+        "logZErrRate": 0.17578125,
+        "logXErrRate": 0.05859375
+      }
+    },
+    "U3_+_readout_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 975,
+        "numXErr": 286,
+        "logZErrRate": 0.47607421875,
+        "logXErrRate": 0.1396484375
+      }
+    },
+    "R3_+_idle_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 360,
+        "numXErr": 120,
+        "logZErrRate": 0.17578125,
+        "logXErrRate": 0.05859375
+      }
+    },
+    "U3_+_idle_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 975,
+        "numXErr": 286,
+        "logZErrRate": 0.47607421875,
+        "logXErrRate": 0.1396484375
+      }
+    },
+    "R3_+_crosstalk_only": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 360,
+        "numXErr": 120,
+        "logZErrRate": 0.17578125,
+        "logXErrRate": 0.05859375
+      }
+    },
+    "U3_+_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 975,
+        "numXErr": 286,
+        "logZErrRate": 0.47607421875,
+        "logXErrRate": 0.1396484375
+      }
+    },
+    "R3_+_independent": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 360,
+        "numXErr": 120,
+        "logZErrRate": 0.17578125,
+        "logXErrRate": 0.05859375
+      }
+    },
+    "U3_+_independent": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 975,
+        "numXErr": 286,
+        "logZErrRate": 0.47607421875,
+        "logXErrRate": 0.1396484375
+      }
+    },
+    "R3_+_full": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 360,
+        "numXErr": 120,
+        "logZErrRate": 0.17578125,
+        "logXErrRate": 0.05859375
+      }
+    },
+    "U3_+_full": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 975,
+        "numXErr": 286,
+        "logZErrRate": 0.47607421875,
+        "logXErrRate": 0.1396484375
+      }
+    },
+    "R3_+_full_short_meas": {
+      "type": "rotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 360,
+        "numXErr": 120,
+        "logZErrRate": 0.17578125,
+        "logXErrRate": 0.05859375
+      }
+    },
+    "U3_+_full_short_meas": {
+      "type": "unrotated",
+      "distance": 3,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 975,
+        "numXErr": 286,
+        "logZErrRate": 0.47607421875,
+        "logXErrRate": 0.1396484375
+      }
+    },
+    "R5_0_ideal": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 457,
+        "numXErr": 1001,
+        "logZErrRate": 0.22314453125,
+        "logXErrRate": 0.48876953125
+      }
+    },
+    "U5_0_ideal": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 734,
+        "numXErr": 1006,
+        "logZErrRate": 0.3583984375,
+        "logXErrRate": 0.4912109375
+      }
+    },
+    "R5_0_gate_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 457,
+        "numXErr": 1001,
+        "logZErrRate": 0.22314453125,
+        "logXErrRate": 0.48876953125
+      }
+    },
+    "U5_0_gate_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 734,
+        "numXErr": 1006,
+        "logZErrRate": 0.3583984375,
+        "logXErrRate": 0.4912109375
+      }
+    },
+    "R5_0_readout_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 457,
+        "numXErr": 1001,
+        "logZErrRate": 0.22314453125,
+        "logXErrRate": 0.48876953125
+      }
+    },
+    "U5_0_readout_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 734,
+        "numXErr": 1006,
+        "logZErrRate": 0.3583984375,
+        "logXErrRate": 0.4912109375
+      }
+    },
+    "R5_0_idle_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 457,
+        "numXErr": 1001,
+        "logZErrRate": 0.22314453125,
+        "logXErrRate": 0.48876953125
+      }
+    },
+    "U5_0_idle_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 734,
+        "numXErr": 1006,
+        "logZErrRate": 0.3583984375,
+        "logXErrRate": 0.4912109375
+      }
+    },
+    "R5_0_crosstalk_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 457,
+        "numXErr": 1001,
+        "logZErrRate": 0.22314453125,
+        "logXErrRate": 0.48876953125
+      }
+    },
+    "U5_0_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 734,
+        "numXErr": 1006,
+        "logZErrRate": 0.3583984375,
+        "logXErrRate": 0.4912109375
+      }
+    },
+    "R5_0_independent": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 457,
+        "numXErr": 1001,
+        "logZErrRate": 0.22314453125,
+        "logXErrRate": 0.48876953125
+      }
+    },
+    "U5_0_independent": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 734,
+        "numXErr": 1006,
+        "logZErrRate": 0.3583984375,
+        "logXErrRate": 0.4912109375
+      }
+    },
+    "R5_0_full": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 457,
+        "numXErr": 1001,
+        "logZErrRate": 0.22314453125,
+        "logXErrRate": 0.48876953125
+      }
+    },
+    "U5_0_full": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 734,
+        "numXErr": 1006,
+        "logZErrRate": 0.3583984375,
+        "logXErrRate": 0.4912109375
+      }
+    },
+    "R5_0_full_short_meas": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 457,
+        "numXErr": 1001,
+        "logZErrRate": 0.22314453125,
+        "logXErrRate": 0.48876953125
+      }
+    },
+    "U5_0_full_short_meas": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "0",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 734,
+        "numXErr": 1006,
+        "logZErrRate": 0.3583984375,
+        "logXErrRate": 0.4912109375
+      }
+    },
+    "R5_+_ideal": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1001,
+        "numXErr": 378,
+        "logZErrRate": 0.48876953125,
+        "logXErrRate": 0.1845703125
+      }
+    },
+    "U5_+_ideal": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1030,
+        "numXErr": 849,
+        "logZErrRate": 0.5029296875,
+        "logXErrRate": 0.41455078125
+      }
+    },
+    "R5_+_gate_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1001,
+        "numXErr": 378,
+        "logZErrRate": 0.48876953125,
+        "logXErrRate": 0.1845703125
+      }
+    },
+    "U5_+_gate_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1030,
+        "numXErr": 849,
+        "logZErrRate": 0.5029296875,
+        "logXErrRate": 0.41455078125
+      }
+    },
+    "R5_+_readout_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1001,
+        "numXErr": 378,
+        "logZErrRate": 0.48876953125,
+        "logXErrRate": 0.1845703125
+      }
+    },
+    "U5_+_readout_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1030,
+        "numXErr": 849,
+        "logZErrRate": 0.5029296875,
+        "logXErrRate": 0.41455078125
+      }
+    },
+    "R5_+_idle_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1001,
+        "numXErr": 378,
+        "logZErrRate": 0.48876953125,
+        "logXErrRate": 0.1845703125
+      }
+    },
+    "U5_+_idle_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1030,
+        "numXErr": 849,
+        "logZErrRate": 0.5029296875,
+        "logXErrRate": 0.41455078125
+      }
+    },
+    "R5_+_crosstalk_only": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1001,
+        "numXErr": 378,
+        "logZErrRate": 0.48876953125,
+        "logXErrRate": 0.1845703125
+      }
+    },
+    "U5_+_crosstalk_only": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1030,
+        "numXErr": 849,
+        "logZErrRate": 0.5029296875,
+        "logXErrRate": 0.41455078125
+      }
+    },
+    "R5_+_independent": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1001,
+        "numXErr": 378,
+        "logZErrRate": 0.48876953125,
+        "logXErrRate": 0.1845703125
+      }
+    },
+    "U5_+_independent": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1030,
+        "numXErr": 849,
+        "logZErrRate": 0.5029296875,
+        "logXErrRate": 0.41455078125
+      }
+    },
+    "R5_+_full": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1001,
+        "numXErr": 378,
+        "logZErrRate": 0.48876953125,
+        "logXErrRate": 0.1845703125
+      }
+    },
+    "U5_+_full": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1030,
+        "numXErr": 849,
+        "logZErrRate": 0.5029296875,
+        "logXErrRate": 0.41455078125
+      }
+    },
+    "R5_+_full_short_meas": {
+      "type": "rotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1001,
+        "numXErr": 378,
+        "logZErrRate": 0.48876953125,
+        "logXErrRate": 0.1845703125
+      }
+    },
+    "U5_+_full_short_meas": {
+      "type": "unrotated",
+      "distance": 5,
+      "initState": "+",
+      "NoiseType": "full_short_meas",
+      "logicalErrors": {
+        "numZErr": 1030,
+        "numXErr": 849,
+        "logZErrRate": 0.5029296875,
+        "logXErrRate": 0.41455078125
+      }
+    }
+  }
+}

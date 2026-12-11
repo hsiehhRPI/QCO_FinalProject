@@ -1,24 +1,18 @@
 '''
 This file analyzes the repetition code results under three experimental conditions:
-1.) Noiseless Aer Simulation
-2.) Noisy Aer Simulation (every noise preset in noise.py, on FakeNighthawk)
-3.) Hardware Result (the saved job in data/raw/)
+1. Noiseless Aer Simulation
+2. Noisy Aer Simulation (every noise preset in noise.py, on FakeNighthawk)
+3. Hardware Result (the saved job in data/raw/)
 
 Each condition has 12 circuits:
 ZZ checks, initState = "0", d = 3, 5, 7
 XX checks, initState = "+", d = 3, 5, 7
 plus an unencoded qubit for each one, waiting as long as that code takes
-
-The simulations use the same circuits and the same physical qubits as the hardware run,
-so all three are compared on equal terms. Results go to analysis/repetition_*.json
-
-    python analyzeRepetitionCode.py                       # newest hardware file in data/raw/
-    python analyzeRepetitionCode.py data/raw/<file>.json  # a specific one
 '''
+import argparse
 import glob
 import json
 import os
-import sys
 import warnings
 
 from qiskit import transpile
@@ -93,17 +87,47 @@ def save(path, data):
     print(f"wrote {path}")
 
 
+# measure_2 / reset_2 times on ibm_rensselaer (we checked on 2026-12-09)
+# FakeNighthawk doesn't have them, so we have to put them in by hand
+MEAS2_DURATION = 1.38e-6
+RESET2_DURATION = 1.412e-6
+
+
+def presetsFor(record):
+    """Noise presets to simulate. A measure_2 run also gets full with rensselaer's shorter times."""
+    presets = dict(noise.PRESETS)
+    if record.get("mid_circuit_ops"):
+        #This also shortens the final data measure, which stays a normal measure on hardware
+        presets["full_meas2"] = noise.NoiseConfig(measure_duration=MEAS2_DURATION,
+                                                  reset_duration=RESET2_DURATION)
+    return presets
+
+
+def pickTag(record, tag=None):
+    #measure_2 runs get a tag automatically, so they can't overwrite the original analysis
+    if tag is None and record.get("mid_circuit_ops"):
+        return "meas2"
+    return tag
+
+
+def outPath(name, tag=None):
+    #Tagged runs get their own files,
+    return f"analysis/repetition_{tag}_{name}.json" if tag else f"analysis/repetition_{name}.json"
+
+
 if __name__ == '__main__':
     warnings.filterwarnings("ignore")
+    p = argparse.ArgumentParser(description="Logical error rates for the repetition code.")
+    p.add_argument("hardware_file", nargs="?", help="saved hardware run (default: newest in data/raw/)")
+    p.add_argument("--tag", help="add this to the output file names (measure_2 runs get 'meas2')")
+    args = p.parse_args()
 
     #Use the file given, or the newest hardware run
-    if len(sys.argv) > 1:
-        hwPath = sys.argv[1]
-    else:
-        hwPath = sorted(glob.glob("data/raw/repetition_hw_*.json"))[-1]
+    hwPath = args.hardware_file or sorted(glob.glob("data/raw/repetition_hw_*.json"))[-1]
     with open(hwPath) as f:
         record = json.load(f)
     shots = record["shots"]
+    tag = pickTag(record, args.tag)
     print(f"Hardware file: {hwPath} ({shots} shots)")
 
     backend = FakeNighthawk()
@@ -123,7 +147,7 @@ if __name__ == '__main__':
         result["logicalErrors"] = logicalErrors(memory, m)
         shotAnalysis[circuitName(m)] = result
     noiseless[f"{shots}"] = shotAnalysis
-    save("analysis/repetition_noiselessAer.json", noiseless)
+    save(outPath("noiselessAer", tag), noiseless)
 
     print("\n Noiseless Simulation Complete, starting Noisy Aer Simulation \n")
 
@@ -133,7 +157,7 @@ if __name__ == '__main__':
     shotAnalysis = {}
     for t, phys in zip(transpiled, qubits):
         m = t.metadata
-        for preset, cfg in noise.PRESETS.items():
+        for preset, cfg in presetsFor(record).items():
             memory = noise.run(t, backend, cfg, shots=shots, seed=1, memory=True)
             #A new dict every time, so each preset keeps its own numbers
             result = describe(m, phys)
@@ -142,7 +166,7 @@ if __name__ == '__main__':
             shotAnalysis[f"{circuitName(m)}_{preset}"] = result
         print(f"  {circuitName(m)} done")
     noisy[f"{shots}"] = shotAnalysis
-    save("analysis/repetition_noisyAer.json", noisy)
+    save(outPath("noisyAer", tag), noisy)
 
     print("\n Noisy Simulation Complete, starting Hardware analysis \n")
 
@@ -155,7 +179,7 @@ if __name__ == '__main__':
         result["logicalErrors"] = logicalErrors(r["memory"], m)
         shotAnalysis[circuitName(m)] = result
     hardware[f"{shots}"] = shotAnalysis
-    save("analysis/repetition_Hardware.json", hardware)
+    save(outPath("Hardware", tag), hardware)
 
     #Quick summary so we don't have to open the files
     print(f"\n{'circuit':14s} {'noiseless':>10s} {'noisy(full)':>12s} {'hardware':>10s}")

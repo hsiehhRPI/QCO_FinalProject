@@ -10,8 +10,6 @@ error rates.
     python submit.py --fake                     # dry run on FakeNighthawk (local, free)
     python submit.py --distances 3 5 --rounds 2 --shots 2000
     python submit.py --job-id <id>              # download a job that already ran
-
-Every job id is written to data/raw/jobs.log as soon as it's submitted.
 """
 
 import argparse

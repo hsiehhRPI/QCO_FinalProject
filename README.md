@@ -64,7 +64,7 @@ Use the following commandline to access the retrieve file to get the result
 vim retrieveSCHardware.py
 ```
 
-Wait for the job to finish, you can see the status of the job on IBM Quantum Platform via your account
+Wait for the job to finish, you can see the status of the job on IBM Quantum Platform via your IBM Quantum account.
 In retrieveSCHardware.py, you should see the following section:
 
     '''CHANGE THIS EVERY TIME'''

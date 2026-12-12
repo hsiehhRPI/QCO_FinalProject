@@ -64,20 +64,19 @@ if __name__ == '__main__':
 
 
     '''--------- SHOT = 512 --------'''
-    #Set up sampler, we run the largest circuit first probably
-    #Start with shot = 512
+    #3 jobs will be submitted
     sampler = Sampler(mode=backend)
-    shots = 2048
-    job = sampler.run([(isa_RSCD3_0, None, shots),
-                       (isa_RSCD3_plus, None, shots),
-                       (isa_RSCD5_0, None, shots),
-                       (isa_RSCD5_plus, None, shots),
-                       (isa_USCD3_0, None, shots),
-                       (isa_USCD3_plus, None, shots),
-                       (isa_USCD5_0, None, shots),
-                       (isa_USCD5_plus, None, shots),
+    shots = [512, 1024, 2048]
+    for i in range(len(shots)):
+        job = sampler.run([(isa_RSCD3_0, None, shots[i]),
+                       (isa_RSCD3_plus, None, shots[i]),
+                       (isa_RSCD5_0, None, shots[i]),
+                       (isa_RSCD5_plus, None, shots[i]),
+                       (isa_USCD3_0, None, shots[i]),
+                       (isa_USCD3_plus, None, shots[i]),
+                       (isa_USCD5_0, None, shots[i]),
+                       (isa_USCD5_plus, None, shots[i]),
                        ])
-
-    # Record the job id
-    job_id = job.job_id()
-    print(f"{shots} shots, job_id: {job_id}")
+        # Record the job id, these are also on IBM Quantum Platform
+        job_id = job.job_id()
+        print(f"{shots[i]} shots, job_id: {job_id}")

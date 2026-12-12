@@ -98,35 +98,44 @@ The final result will be stored in analysis/
 The analyzed result will be in 3 separate json files: noiselessAer.json, Hardware.json, and noisyAer.json
 
 
-## Repetition code workflow (Meher)
+## Repetition Code Experiment
+Use the same environment as above but it was also tested locally with Qiskit 2.6.3, Aer 0.18.4, Runtime 0.52.1 and PyMatching 2.4.0.
+Hardware runs need an IBM Quantum account saved with `QiskitRuntimeService.save_account(...)`.
 
-### Setup
-Python 3.12 with qiskit 2.6, qiskit-aer 0.18, qiskit-ibm-runtime 0.52, pymatching 2.4,
-numpy, scipy and matplotlib. Hardware runs need an IBM Quantum account saved
-`QiskitRuntimeService.save_account(...)`.
+Dry run (local, free): check everything end to end on FakeNighthawk before using hardware time
+```sh
+python submit.py --fake
+```
 
-### Steps
-1. **Dry run (local, free).** Check everything end to end on FakeNighthawk:
-   ```
-   python submit.py --fake
-   ```
-2. **Hardware run** on ibm_rensselaer (defaults: d = 3 5 7, 3 rounds, 5000 shots):
-   ```
-   python submit.py --mid-circuit        # uses measure_2/reset_2
-   ```
-3. **Analysis.** Each script uses the newest file in `data/raw/`:
-   ```
-   python analyzeRepetitionCode.py data/raw/repetition_hw_ibm_rensselaer_[date]_[time].json --tag meas2
-   python analyzeCorrelations.py   data/raw/repetition_hw_ibm_rensselaer_20261209_165158.json --tag meas2
-   ```
-   This writes `analysis/repetition_meas2_{noiselessAer,noisyAer,Hardware,correlations}.json`.
-4. **Figures:**
-   ```
-   python makeRepetitionFigures.py
-   ```
-   This makes `rep_hardware_vs_distance.png`, `rep_noise_ablation.png` and `rep_correlation_heatmaps.png`.
+Submit hardware job: 1 job with 12 circuits will be submitted to ibm_rensselaer by running this command
+(defaults: d = 3, 5, 7, 3 rounds, 5000 shots). `--mid-circuit` uses the faster measure_2/reset_2
+```sh
+python submit.py --mid-circuit
+```
+The job id is printed to terminal and also written to data/raw/jobs.log.
+When the job finishes, the raw shots are saved in data/raw/ as repetition_hw_ibm_rensselaer_[date]_[time].json
 
-### Main result
-The report uses the 9 December 2026 measure_2 run
-(job `dccsqe0290vc73964eg0`, 12 circuits × 5000 shots, 3 rounds).
-The December 6 and 7 runs in `data/raw/` are earlier runs that used the standard measure.
+If the script was stopped before the job finished, download it with the job id instead of submitting again
+(give the same --distances/--rounds/--shots/--mid-circuit as the original run)
+```sh
+python submit.py --mid-circuit --job-id <job id>
+```
+
+Run Analysis (DO NOT run the analysis before the hardware job is finished and saved)
+Both scripts use the newest file in data/raw/ unless you pass one in. measure_2 runs get the meas2 tag automatically
+```sh
+python analyzeRepetitionCode.py data/raw/repetition_hw_ibm_rensselaer_[date]_[time].json
+python analyzeCorrelations.py data/raw/repetition_hw_ibm_rensselaer_[date]_[time].json
+```
+The final results are stored in analysis/
+The analyzed result will be in 4 separate json files: repetition_meas2_noiselessAer.json, repetition_meas2_noisyAer.json, repetition_meas2_Hardware.json, and repetition_meas2_correlations.json
+
+Make figures
+```sh
+python makeRepetitionFigures.py
+```
+The figures will be stored in report/figures/: rep_hardware_vs_distance.png, rep_noise_ablation.png, and rep_correlation_heatmaps.png
+
+Main result: the report uses the 9th December 2026 measure_2 run
+(job `dccsqe0290vc73964eg0`, 12 circuits x 5000 shots, 3 rounds, data/raw/repetition_hw_ibm_rensselaer_20261209_165158.json).
+The December 6 and 7 runs in data/raw/ are earlier runs that used the standard measure.

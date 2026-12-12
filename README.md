@@ -28,11 +28,7 @@ QCO_FinalProject/
 Log in to CCI via a CCI account through landing pad, ssh to dcsfen01
 cd to scratch/
 
-Export the proxy via these command
-```sh
-export http_proxy=http://proxy:8888
-export https_proxy=$http_proxy
-```
+Export the proxy via these command, see lab02 file for more information
 
 ##
 

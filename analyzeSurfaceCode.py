@@ -127,7 +127,7 @@ if __name__ == '__main__':
     for i in range(len(shots)):
         #Get the bitstring recorded from hardware result json
         shot = {}
-        with open(f"scHardwareResult/surfaceCode_hardware{shots[i]}.json", "r", encoding="utf-8") as file:
+        with open(f"result/surfaceCode_hardware{shots[i]}.json", "r", encoding="utf-8") as file:
             data = json.load(file)
         #Format it into usable format for decode function
         for j in range(8):

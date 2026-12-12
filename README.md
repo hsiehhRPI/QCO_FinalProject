@@ -22,6 +22,72 @@ QCO_FinalProject/
 
   Writing explanations - Meher
 
+# Correlated Errors and Decoder Performance on IBM Nighthawk #
+
+## Access CCI
+Log in to CCI via a CCI account through landing pad, ssh to dcsfen01
+cd to scratch/
+
+Export the proxy via these command
+```sh
+export http_proxy=http://proxy:8888
+export https_proxy=$http_proxy
+```
+
+##
+
+
+## Environment and required Python Packages
+
+Use the course environment with NumPy, Qiskit, Qiskit Aer, Qiskit IBM Runtime, Matplotlib, PyMatching. 
+The venv tested on CCI was Python 3.12.15, Qiskit 2.5.2, Aer 0.17.0, and Runtime 0.47.0.
+
+```sh
+conda create --name qecDecodeSCRC --override-channels -c conda-forge \
+  python=3.12 qiskit=2.5.2 qiskit-ibm-runtime=0.47.0 \
+  'numpy>=2,<3' 'scipy>=1.14' psutil matplotlib pytest pip
+conda activate qecDecodeSCRC
+python -m pip install --only-binary=:all: --no-deps 'qiskit-aer==0.17.0'
+python -m pip check
+
+#Install pymatching
+pip install pymatching --upgrade
+```
+
+## Surface Code Experiment
+Submit hardware jobs: 3 jobs will be submitted by running this command
+The job id and number of shots will be outputted to terminal, keep track of them, copy it to somewhere safe
+If this is not recorded, they are also accessible on IBM Quantum Platform
+```sh
+python surfaceCodeHardware.py
+```
+
+Retrieve hardware jobs
+Use the following commandline to access the retrieve file to get the result
+``` commandline
+vim retrieveSCHardware.py
+```
+
+Wait for the job to finish, you can see the status of the job on IBM Quantum Platform via your account
+In retrieveSCHardware.py, you should see the following section:
+
+    '''CHANGE THIS EVERY TIME'''
+    job_id = "INSERT JOB ID HERE"
+    shots = "INSERT NUMBER OF SHOT "
+    '''----------------------'''
+Paste in corresponding number of shots and run the command
+
+```sh
+python retrieveSCHardware.py
+```
+
+Repeat this process for all 3 hardware jobs. The retrieved result will be stored in results/
+
+Run Analysis (DO NOT run the analysis before submitting quantum job and retrieving the result)
+```sh
+python analyzeSurfaceCode.py
+```
+The final result will be stored in analysis/
 
 
 ## Repetition code workflow (Meher)

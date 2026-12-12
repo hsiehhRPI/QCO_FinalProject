@@ -1,36 +1,46 @@
 # QCO_FinalProject
 
 
-Proposed repository structure:
+## Repository structure
 
+```
 QCO_FinalProject/
-  src/
-    surfaceCode.py    # Fifi
-    layout.py         # Fifi
-    circuits.py       # Meher
-    submit.py      
-    parse.py       
-    noise.py         # Meher
-    weights.py       # Fifi
-    decode.py        # Meher
-    analysis.py    
-  data/
-    raw/       
-    processed/  
-  tests
+├── layout.py                    # Nighthawk grid layout + qubit picking (shared, Fifi)
+├── noise.py                     # noise model split into presets (gate, readout, idle, crosstalk; Meher)
+│
+│   # Surface code (Fifi)
+├── surfaceCode.py               # rotated / unrotated surface code circuits
+├── decodeWithPyMatching.py      # parity check matrices + PyMatching decoder for the surface code
+├── surfaceCodeHardware.py       # submits the 3 surface code hardware jobs
+├── retrieveSCHardware.py        # downloads a finished hardware job by job id
+├── parseSurfaceCodeOutput.py    # formats results and saves them as JSON
+├── analyzeSurfaceCode.py        # noiseless Aer vs noisy Aer vs hardware
+├── makeSurfaceCodeFigures.py    # surface code figures
+├── scHardwareResult/            # raw surface code hardware results (512 / 1024 / 2048 shots)
+│
+│   # Repetition code (Meher)
+├── circuits.py                  # repetition code + unencoded qubit circuits
+├── submit.py                    # builds, submits, and saves repetition code jobs 
+├── decode.py                    # matching graph + PyMatching decoder for the repetition code
+├── correlations.py              # detection events and p_ij
+├── analyzeRepetitionCode.py     # noiseless Aer vs noisy Aer presets vs hardware
+├── analyzeCorrelations.py       # p_ij from hardware vs noisy Aer
+├── makeRepetitionFigures.py     # repetition code figures
+├── data/raw/                    # saved repetition code shots + jobs.log
+│
+├── analysis/                    # analyzed results JSON files for both codes
+├── report/figures/              # figures used in the report
+└── tests/
+    └── test_midcircuit.py       # tests for measure_2 / reset_2 support
+```
 
-
-  Writing explanations - Meher
-
-# Correlated Errors and Decoder Performance on IBM Nighthawk #
+# Correlated Errors and Decoder Performance on IBM Nighthawk 
 
 ## Access CCI
 Log in to CCI via a CCI account through landing pad, ssh to dcsfen01
 cd to scratch/
 
 Export the proxy via these command, see lab02 file for more information
-
-##
 
 
 ## Environment and required Python Packages

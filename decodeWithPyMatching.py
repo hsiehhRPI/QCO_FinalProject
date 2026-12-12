@@ -95,6 +95,8 @@ def createParityCheck(distance:int, type:str):
 def decodeError(result,  zParityCheck, xParityCheck, logicZ, logicX, shots, p):
     numZErr = 0
     numXErr = 0
+    rawXErr = 0
+    rawZErr = 0
     shot = 0
     for outcome, count in result.items():
         #Extract the different outcomes measured
@@ -125,17 +127,14 @@ def decodeError(result,  zParityCheck, xParityCheck, logicZ, logicX, shots, p):
             zParityCheck,
             weights=zweights,
             faults_matrix=logicZ,
-            use_virtual_boundary_node=True
+            #use_virtual_boundary_node=True
         )
         matchX = pymatching.Matching.from_check_matrix(
             xParityCheck,
             weights=xweights,
             faults_matrix=logicX,
-            use_virtual_boundary_node=True)
-
-        #Extract virtual syndrome from data qubit
-        vSynZ = (zParityCheck @ dataBits) % 2
-        vSynX = (xParityCheck @ dataBits) % 2
+            #use_virtual_boundary_node=True
+        )
 
         #Decoder process
         #Yes it hurts the brain that Z syndrome measures X error
@@ -148,19 +147,27 @@ def decodeError(result,  zParityCheck, xParityCheck, logicZ, logicX, shots, p):
         obsZ = (dataBits @ logicZ.T) % 2
         obsX = (dataBits @ logicX.T) % 2
 
+        if obsZ[0] != 0:
+            rawZErr += count
+        if obsX[0] != 0:
+            rawXErr += count
+
+        #rawZErr += np.any(obsZ != 0)
+        #rawXErr += np.any(obsX != 0)
 
         logZErr = np.any(predKZFlips != obsZ)
         logXErr = np.any(predKXFlips != obsX)
 
-
         #Calculate the number of error detected and error rate
         #print(f"shot {shot}, number of Z error: {np.sum(logZErr)}, number of X error: {np.sum(logXErr)}")
-        numZErr += np.sum(logZErr)
-        numXErr += np.sum(logXErr)
+        numZErr += np.sum(logZErr) * count
+        numXErr += np.sum(logXErr) * count
         shot += 1
 
     logZErrRate = numZErr / shots
     logXErrRate = numXErr / shots
+    rawZErrRate = rawZErr / shots
+    rawXErrRate = rawXErr / shots
 
     print(f"The number of z bit flip errors detected: {numZErr}")
     print(f"The number of x bit flip errors detected: {numXErr}")
@@ -168,25 +175,20 @@ def decodeError(result,  zParityCheck, xParityCheck, logicZ, logicX, shots, p):
     print(f"Logical Z error rate, from z syndromes: {logZErrRate}")
     print(f"Logical X error rate, from x syndromes: {logXErrRate}")
 
+    print(f"Number of raw z error: {rawZErr}")
+    print(f"Number of raw x error: {rawXErr}")
+
+    print(f"Raw Z error rate, from z observables: {rawZErrRate}")
+    print(f"Raw X error rate, from x observables: {rawXErrRate}")
+
     res = {}
-    res['numZErr'] = numZErr
-    res['numXErr'] = numXErr
-    res['logZErrRate'] = logZErrRate
-    res['logXErrRate'] = logXErrRate
+    res['numRawZ'] = int(rawZErr)
+    res['numRawX'] = int(rawXErr)
+    res['rawZErrRate'] = float(rawZErrRate)
+    res['rawXErrRate'] = float(rawXErrRate)
+    res['numZErr'] = int(numZErr)
+    res['numXErr'] = int(numXErr)
+    res['logZErrRate'] = float(logZErrRate)
+    res['logXErrRate'] = float(logXErrRate)
 
     return res
-
-if __name__ == '__main__':
-    pC1 = createParityCheck(5, "rotated")
-    circuit = sc.makeRotatedSC(5, 1, initState="+")
-    sim = AerSimulator()
-    counts = sim.run(circuit, shots=512).result().get_counts()
-    logicalErrors = decodeError(counts, pC1[0], pC1[1], pC1[2], pC1[3], 512, 0.02)
-    print(logicalErrors)
-
-
-    pC2 = createParityCheck(5, "unrotated")
-    circuit2 = sc.makeUnrotatedSC(5, 1, initState="+")
-    counts2 = sim.run(circuit2, shots=512).result().get_counts()
-    logicalErrors2 = decodeError(counts2, pC2[0], pC2[1], pC2[2], pC2[3], 512, 0.02)
-    print(logicalErrors2)

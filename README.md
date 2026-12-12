@@ -78,6 +78,8 @@ python retrieveSCHardware.py
 ```
 
 Repeat this process for all 3 hardware jobs. The retrieved result will be stored in results/
+The results will be in 3 separate json files: noiselessAer.json, Hardware.json, and noisyAer.json
+
 
 Run Analysis (DO NOT run the analysis before submitting quantum job and retrieving the result)
 ```sh

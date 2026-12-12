@@ -29,7 +29,7 @@ circuitNames = [
 
 '''CHANGE THIS EVERY TIME'''
 job_id = "INSERT JOB ID HERE"
-shots = 5
+shots = "INSERT NUMBER OF SHOTS"
 '''----------------------'''
 
 job = service.job(job_id)
